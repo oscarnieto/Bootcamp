@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-CwWbBf7jQqvh/bJnN8zix/pIAcILUmqMV5j4DXi/Lmo='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Bootcamp Real Estate | Savills</title>
+  <meta name="description" content="El Bootcamp de Savills es una formación intensiva para apoyar a los principales players del sector inmobiliario en el desarrollo de las capacidades que necesitan sus equipos.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- ScrollKit: siempre primero en el head -->
+  <script>document.documentElement.classList.add('sk-js');try{var s=sessionStorage,d=document.documentElement;if(s.getItem('sk-intro'))d.classList.add('sk-intro-seen');if(s.getItem('sk-transition'))d.classList.add('sk-arriving')}catch(e){}</script>
+  <link rel="stylesheet" href="scroll-kit/css/scroll-kit.css">
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+
+  <!-- CSS del proyecto (diseño) -->
+  <link rel="stylesheet" href="css/estilos.css?v=202612041500">
+</head>
+<body>
+
+  <header class="cabecera">
+    <a class="cabecera__logo" href="#inicio" aria-label="Bootcamp Real Estate, ir al inicio">
+      <img src="icons/logo-bootcamp.svg" width="195" height="41" alt="Bootcamp">
+    </a>
+    <nav class="cabecera__sedes" aria-label="Sedes">
+      <a class="cabecera__sede is-activa" href="#inicio" aria-current="page">Madrid</a>
+      <!-- PENDIENTE: destino del enlace de Barcelona -->
+      <a class="cabecera__sede">Barcelona</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PORTADA -->
+    <section class="hero" id="inicio">
+      <div class="hero__fondo pendiente" aria-hidden="true"><span>PENDIENTE · imagen o vídeo de portada</span></div>
+      <div class="contenedor hero__contenido">
+        <h1 class="hero__titulo">Bootcamp Real Estate<span class="punto">.</span></h1>
+        <p class="hero__texto">El Bootcamp de Savills es una formación intensiva creada con el objetivo de apoyar a los principales players del sector inmobiliario en el desarrollo de las capacidades que necesitan sus equipos, impartido por profesionales de una de las empresas líderes de Real Estate.</p>
+        <a class="boton" href="#bootcamp">Más información</a>
+      </div>
+    </section>
+
+    <!-- INTRODUCCIÓN + VÍDEO -->
+    <section class="intro" id="bootcamp">
+      <div class="contenedor">
+        <h2 class="titulo intro__titulo">En un mundo en constante cambio, aprender de manera rápida, práctica y eficaz es la única forma de adueñarse del futuro.</h2>
+        <div class="texto intro__texto">
+          <p>Creemos en un aprendizaje activo y de aplicación inmediata.</p>
+          <p>Por todo ello Savills ha ideado el Real Estate Bootcamp, una formación con un temario muy concentrado para generar un impacto profundo, positivo y duradero sobre las empresas y la sociedad a través de la excelencia profesional, la integridad y el espíritu de servicio.</p>
+          <p>El objetivo del Real Estate Bootcamp es llevar el conocimiento de la empresa reconocida a todas aquellas jóvenes promesas del sector.</p>
+        </div>
+        <div class="video-hueco pendiente"><span>PENDIENTE · vídeo</span></div>
+      </div>
+    </section>
+
+    <!-- ¿POR QUÉ HAY QUE ESTAR? -->
+    <section class="porque" aria-labelledby="porque-titulo">
+      <div class="contenedor">
+        <h2 class="titulo" id="porque-titulo">¿Por qué hay que estar?</h2>
+      </div>
+      <ul class="carrusel porque__lista" id="carrusel-porque" data-carrusel data-lenis-prevent aria-label="Por qué hay que estar">
+        <li class="porque__tarjeta">
+          <picture>
+            <source type="image/avif" srcset="img/por-especializada.avif">
+            <img src="img/por-especializada.jpg" width="820" height="1048" alt="" loading="lazy">
+          </picture>
+          <p class="porque__texto">Formación 100% especializada en Real Estate</p>
+        </li>
+        <li class="porque__tarjeta porque__tarjeta--experiencia">
+          <picture>
+            <source type="image/avif" srcset="img/por-experiencia.avif">
+            <img src="img/por-experiencia.jpg" width="820" height="1048" alt="" loading="lazy">
+          </picture>
+          <p class="porque__texto porque__texto--365">+20 años de experiencia formativa</p>
+        </li>
+        <li class="porque__tarjeta porque__tarjeta--casos">
+          <picture>
+            <source type="image/avif" srcset="img/por-casos.avif">
+            <img src="img/por-casos.jpg" width="820" height="1048" alt="" loading="lazy">
+          </picture>
+          <p class="porque__texto porque__texto--373">Análisis de casos reales de éxito</p>
+        </li>
+        <li class="porque__tarjeta porque__tarjeta--profesionales">
+          <picture>
+            <source type="image/avif" srcset="img/por-profesionales.avif">
+            <img src="img/por-profesionales.jpg" width="820" height="1048" alt="" loading="lazy">
+          </picture>
+          <p class="porque__texto">Impartido por prestigiosos profesionales con gran experiencia en el ámbito docente en reconocidas escuelas de negocio y en el máster interno de Savills</p>
+        </li>
+        <li class="porque__tarjeta porque__tarjeta--suave">
+          <picture>
+            <source type="image/avif" srcset="img/por-encuentros.avif">
+            <img src="img/por-encuentros.jpg" width="820" height="1048" alt="" loading="lazy">
+          </picture>
+          <p class="porque__texto">Asistencia a encuentros<br>inmobiliarios de vanguardia</p>
+        </li>
+        <li class="porque__tarjeta porque__tarjeta--suave">
+          <picture>
+            <source type="image/avif" srcset="img/por-networking.avif">
+            <img src="img/por-networking.jpg" width="820" height="1048" alt="" loading="lazy">
+          </picture>
+          <p class="porque__texto">Negocio y networking<br>presencial</p>
+        </li>
+      </ul>
+      <div class="contenedor">
+        <p class="texto porque__pie">Bootcamp es un programa de capacitación diseñado para que el alumno logre unos conocimientos especializados para llevarlos a la práctica de una manera muy rápida, además de crear un punto de encuentro con las Organizaciones para crecer en talento y favorecer el networking.</p>
+      </div>
+    </section>
+
+    <!-- ¿A QUIÉN VA DIRIGIDO? -->
+    <section class="dirigido" aria-labelledby="dirigido-titulo">
+      <div class="contenedor">
+        <h2 class="titulo" id="dirigido-titulo">¿A quién va dirigido?</h2>
+        <div class="texto dirigido__texto">
+          <p>El Bootcamp de Savills está dirigido a un grupo exclusivo de profesionales que tengan menos de tres años de experiencia laboral y menos de 30 años, que trabajen en los principales players del sector inmobiliario y tengan un alto potencial de crecimiento y desarrollo dentro de la Organización en la que trabajan.</p>
+          <p>Los asistentes se relacionarán con los futuros líderes de otras compañías para crear vínculos a largo plazo entre el talento joven actual del sector.</p>
+        </div>
+        <ul class="dirigido__rejilla">
+          <li class="dirigido__foto">
+            <picture>
+              <source type="image/avif" srcset="img/dirigido.avif">
+              <img src="img/dirigido.jpg" width="820" height="740" alt="" loading="lazy">
+            </picture>
+          </li>
+          <li class="dirigido__tarjeta">
+            <span class="dirigido__icono"><img class="icono-talento" src="icons/icono-talento.svg" width="28.333" height="26.4385" alt=""></span>
+            <p>Talento clave de las Organizaciones del sector Real Estate que se quiera fidelizar</p>
+          </li>
+          <li class="dirigido__tarjeta">
+            <span class="dirigido__icono"><img class="icono-profesionales" src="icons/icono-profesionales.svg" width="23.7946" height="26.4385" alt=""></span>
+            <p>Profesionales con una base previa de conocimiento del negocio inmobiliario</p>
+          </li>
+          <li class="dirigido__tarjeta">
+            <span class="dirigido__icono"><img class="icono-experiencia" src="icons/icono-experiencia.svg" width="26.8347" height="21.4678" alt=""></span>
+            <p>Experiencia profesional mínima de 6 meses y máxima de 3 años</p>
+          </li>
+          <li class="dirigido__tarjeta">
+            <span class="dirigido__icono"><img class="icono-jovenes" src="icons/icono-jovenes.svg" width="24.7201" height="25.8165" alt=""></span>
+            <p>Jóvenes de menos de 30 años</p>
+          </li>
+          <li class="dirigido__tarjeta">
+            <span class="dirigido__icono"><img class="icono-vision-global" src="icons/icono-vision-global.svg" width="27.6636" height="27.469" alt=""></span>
+            <p>Personas que quieran adquirir una visión global inmobiliaria como parte de su desarrollo de carrera</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DURACIÓN Y HORARIOS -->
+    <section class="duracion" aria-labelledby="duracion-titulo">
+      <picture>
+        <source type="image/avif" srcset="img/duracion.avif">
+        <img class="duracion__fondo" src="img/duracion.jpg" width="2880" height="2164" alt="" loading="lazy">
+      </picture>
+      <div class="contenedor duracion__contenido">
+        <h2 class="titulo duracion__titulo" id="duracion-titulo">Duración y horarios</h2>
+        <p class="duracion__sub">9 sesiones + acto de clausura. 1 a la semana</p>
+        <dl class="duracion__datos">
+          <div class="duracion__dato"><dt>Periodo</dt><dd>19 Febrero - 22 Abril 2026</dd></div>
+          <div class="duracion__dato"><dt>Duración</dt><dd>9 semanas + acto de clausura</dd></div>
+          <div class="duracion__dato"><dt>Horario</dt><dd>18:00h - 20:30h</dd></div>
+          <!-- PENDIENTE: enlace de «Ver mapa» -->
+          <div class="duracion__dato"><dt>Lugar</dt><dd>Ver mapa</dd></div>
+          <div class="duracion__dato"><dt>Modalidad</dt><dd>Presencial **</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- PROGRAMA FORMATIVO -->
+    <section class="programa" aria-labelledby="programa-titulo">
+      <div class="contenedor">
+        <h2 class="titulo" id="programa-titulo">Programa formativo</h2>
+        <div class="texto programa__texto">
+          <p>Al finalizar el Bootcamp <strong class="sb">los alumnos tendrán una visión integral de todos los mercados que componen el Real Estate,</strong> con <strong class="sb">información actualizada sobre las últimas tendencias y tecnologías</strong> y formarán parte del colectivo de profesionales de mayor proyección en el sector.</p>
+          <p><strong>Los módulos que componen el programa son:</strong></p>
+        </div>
+      </div>
+      <ul class="carrusel programa__lista" id="carrusel-programa" data-carrusel data-lenis-prevent aria-label="Módulos del programa">
+        <li class="modulo">
+          <p class="modulo__fecha"><span class="modulo__dia">18</span> <span class="modulo__mes">FEB</span></p>
+          <ul class="modulo__sesiones">
+            <li><strong>Apertura</strong></li>
+            <li><strong>Macrotendencias del mercado inmobiliario:</strong> Jaime Pascual-Sanchiz</li>
+            <li><strong>Segmentos de mercado:</strong> Alejandro Campoy</li>
+            <li><strong>Savills C81</strong></li>
+          </ul>
+        </li>
+        <li class="modulo">
+          <p class="modulo__fecha"><span class="modulo__dia modulo__dia--junto">25</span> <span class="modulo__mes">FEB</span></p>
+          <ul class="modulo__sesiones">
+            <li><strong>Hospitality:</strong> Juan Garnica</li>
+            <li><strong>Retail:</strong> Luis Espadas y David Barragán</li>
+            <li><strong>Savills C81</strong></li>
+          </ul>
+        </li>
+        <li class="modulo">
+          <p class="modulo__fecha"><span class="modulo__dia">4</span> <span class="modulo__mes">MAR</span></p>
+          <ul class="modulo__sesiones">
+            <li><strong>Living:</strong> Susana Rodríguez</li>
+            <li><strong>Oficinas:</strong> Hipólito Sánchez</li>
+            <li><strong>Networking</strong></li>
+            <li><strong>Savills C81</strong></li>
+          </ul>
+        </li>
+        <!-- En Figma la cuarta tarjeta repite la del 4 de marzo -->
+        <li class="modulo">
+          <p class="modulo__fecha"><span class="modulo__dia">4</span> <span class="modulo__mes">MAR</span></p>
+          <ul class="modulo__sesiones">
+            <li><strong>Living:</strong> Susana Rodríguez</li>
+            <li><strong>Oficinas:</strong> Hipólito Sánchez</li>
+            <li><strong>Networking</strong></li>
+            <li><strong>Savills C81</strong></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="barra" data-carrusel-barra="carrusel-programa" aria-hidden="true"><span class="barra__pulgar"></span></div>
+    </section>
+
+    <!-- PROFESORADO -->
+    <section class="profesorado" aria-labelledby="profesorado-titulo">
+      <div class="contenedor">
+        <h2 class="titulo" id="profesorado-titulo">Profesorado</h2>
+        <p class="texto profesorado__texto">El Bootcamp es impartido por expertos de Savills, con gran experiencia en el ámbito docente en reconocidas escuelas de negocio y en las XXIII ediciones del Máster Interno en Real Estate de Savills, galardonado con el Premio ASPRIMA-SIMA 2021 a la mejor iniciativa empresarial de formación.</p>
+        <ul class="profesorado__lista">
+          <li class="profesor">
+            <picture>
+              <source type="image/avif" srcset="img/prof-pascual-sanchiz.avif">
+              <img src="img/prof-pascual-sanchiz.jpg" width="820" height="1066" alt="" loading="lazy">
+            </picture>
+            <p class="profesor__datos"><span class="profesor__nombre">Jaime Pascual-Sanchiz</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+          </li>
+          <li class="profesor">
+            <picture>
+              <source type="image/avif" srcset="img/prof-campoy.avif">
+              <img src="img/prof-campoy.jpg" width="820" height="1066" alt="" loading="lazy">
+            </picture>
+            <p class="profesor__datos"><span class="profesor__nombre">Alejandro Campoy</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+          </li>
+          <li class="profesor">
+            <picture>
+              <source type="image/avif" srcset="img/prof-espadas.avif">
+              <img src="img/prof-espadas.jpg" width="820" height="1066" alt="" loading="lazy">
+            </picture>
+            <p class="profesor__datos"><span class="profesor__nombre">Luis Espadas</span> <span class="profesor__cargo">Executive Director. Head of Retail</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ¿DÓNDE ESTAREMOS? -->
+    <section class="donde" aria-labelledby="donde-titulo">
+      <div class="contenedor">
+        <h2 class="titulo" id="donde-titulo">¿Dónde estaremos?</h2>
+        <div class="video-hueco donde__video pendiente"><span>PENDIENTE · vídeo</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <picture>
+      <source type="image/avif" srcset="img/pie-ciudad.avif">
+      <img class="pie__fondo" src="img/pie-ciudad.jpg" width="2888" height="1624" alt="" loading="lazy">
+    </picture>
+    <div class="contenedor pie__contenido">
+      <div class="pie__marcas">
+        <a class="pie__savills" href="https://www.savills.es" target="_blank" rel="noopener noreferrer" aria-label="Savills">
+          <img src="icons/logo-savills.svg" width="82.3" height="82.3" alt="Savills">
+        </a>
+        <img class="pie__ibm" src="img/powered-by-ibm.png" width="226" height="56" alt="Powered by IBM" loading="lazy">
+      </div>
+      <p class="pie__visita">Visita <a href="https://www.savills.es" target="_blank" rel="noopener noreferrer">savills.es</a></p>
+      <p class="pie__legal">Savills es el nombre comercial de Savills plc. Savills se compromete a garantizar su privacidad. Esta política de privacidad explica cómo utilizamos la información que recopilamos sobre usted, cómo puede solicitar la restricción del uso de dicha información y los procedimientos que utilizamos para proteger su privacidad.<br><a class="pie__leer" href="https://www.savills.es/footer/proteccion-de-datos-y-cookies.aspx" target="_blank" rel="noopener noreferrer">Leer más</a></p>
+      <p class="pie__enlaces"><a href="https://www.savills.es/footer/terminos-y-condiciones.aspx" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a><span aria-hidden="true">  |  </span><a href="https://www.savills.es/footer/proteccion-de-datos-y-cookies.aspx" target="_blank" rel="noopener noreferrer">Protección de Datos y Cookies</a></p>
+    </div>
+    <img class="pie__marca" src="icons/marca-bootcamp.svg" width="1460.27" height="251.328" alt="" loading="lazy">
+  </footer>
+
+  <!-- ScrollKit: librerías al final, en este orden -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+  <script src="scroll-kit/js/scroll-kit.js"></script>
+  <script src="js/main.js?v=202612041500"></script>
+</body>
+</html>

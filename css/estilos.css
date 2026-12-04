@@ -1,0 +1,684 @@
+/* =========================================================
+   Bootcamp Real Estate · estilos del proyecto
+   Diseño de referencia: Figma a 1440 px de ancho (nodo 278:1121).
+   Móvil primero; a partir de 1024 px se aplica el diseño de
+   escritorio, escalado con --s (1 = 1 px del diseño de 1440 px).
+   No hay diseño móvil en Figma: lo de menos de 1024 px es una
+   adaptación provisional (PENDIENTE de diseño).
+   ========================================================= */
+
+:root {
+  --navy: #161d35;
+  --amarillo: #ffde00;
+  --gris-tarjeta: #555d71;
+  --azul-claro: #c1c9d6;
+  --hueco: #d9d9d9;
+
+  --sans: 'Montserrat', Arial, sans-serif;
+
+  --pad: 20px;
+  --s: 0.7px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+picture { display: contents; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+strong { font-weight: 700; }
+strong.sb { font-weight: 600; }
+
+:focus-visible { outline: 2px solid var(--amarillo); outline-offset: 3px; }
+
+.contenedor {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* Huecos de contenido que faltan en Figma */
+.pendiente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hueco);
+}
+.pendiente > span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Tipografía común ---------- */
+.titulo {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.04;
+}
+.texto {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.04;
+}
+/* Párrafos separados por una línea en blanco, como en Figma */
+.texto p + p { margin-top: 1.04em; }
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px var(--pad) 0;
+  color: #fff;
+}
+.cabecera__logo { width: 140px; }
+.cabecera__logo img { width: 100%; }
+.cabecera__sedes {
+  display: flex;
+  gap: 22px;
+  padding-top: 8px;
+  font-size: 14px;
+  line-height: 1.01;
+}
+.cabecera__sede { font-weight: 400; }
+.cabecera__sede.is-activa { font-weight: 600; }
+
+/* ---------- Portada ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  color: #fff;
+}
+.hero__fondo {
+  position: absolute;
+  inset: 0;
+  background: #777;
+}
+.hero__fondo > span { color: rgba(255, 255, 255, 0.6); }
+.hero__contenido {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56px;
+}
+.hero__titulo {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.01;
+}
+.hero__titulo .punto { color: var(--amarillo); }
+.hero__texto {
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.08;
+}
+.boton {
+  display: inline-block;
+  margin-top: 24px;
+  height: 29px;
+  padding: 5.3px 12.8px 0;
+  background: var(--amarillo);
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.01;
+  white-space: nowrap;
+}
+
+/* ---------- Introducción ---------- */
+.intro { padding-top: 72px; }
+.intro__texto { margin-top: 24px; }
+.video-hueco {
+  aspect-ratio: 1270 / 695.666;
+  margin-top: 48px;
+}
+
+/* ---------- Carruseles con arrastre (js/main.js) ---------- */
+.carrusel {
+  display: flex;
+  gap: 12px;
+  padding-inline: var(--pad);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pad);
+  scrollbar-width: none;
+}
+.carrusel::-webkit-scrollbar { display: none; }
+.carrusel > li { flex: 0 0 78%; scroll-snap-align: start; }
+.carrusel.is-desde-barra { scroll-snap-type: none; }
+.carrusel img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+@media (hover: hover) and (pointer: fine) {
+  .carrusel { cursor: grab; }
+  .carrusel.is-arrastrando { cursor: grabbing; scroll-snap-type: none; }
+}
+
+/* ---------- ¿Por qué hay que estar? ---------- */
+.porque { padding-top: 72px; padding-bottom: 72px; }
+.porque__lista { margin-top: 32px; }
+.porque__tarjeta {
+  position: relative;
+  aspect-ratio: 410 / 524.733;
+  border-radius: 17px;
+  overflow: hidden;
+  color: #fff;
+  --oscuro: rgba(0, 0, 0, 0.71);
+  --desde: 65.272%;
+  --hasta: 97.06%;
+}
+.porque__tarjeta--experiencia { --oscuro: rgba(0, 0, 0, 0.69); --hasta: 90.905%; }
+.porque__tarjeta--casos { --oscuro: rgba(0, 0, 0, 0.77); }
+.porque__tarjeta--profesionales { --oscuro: rgba(0, 0, 0, 0.75); --desde: 50%; --hasta: 78.236%; }
+.porque__tarjeta--suave { --oscuro: rgba(0, 0, 0, 0.43); }
+.porque__tarjeta img { width: 100%; height: 100%; object-fit: cover; }
+.porque__tarjeta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) var(--desde), var(--oscuro) var(--hasta));
+}
+.porque__texto {
+  position: absolute;
+  z-index: 1;
+  left: 6%;
+  right: 6%;
+  bottom: 5%;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.04;
+}
+.porque__pie { margin-top: 32px; }
+
+/* ---------- ¿A quién va dirigido? ---------- */
+.dirigido {
+  padding-block: 72px;
+  background: var(--navy);
+  color: #fff;
+}
+.dirigido__texto { margin-top: 24px; }
+.dirigido__rejilla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 40px;
+}
+.dirigido__foto,
+.dirigido__tarjeta {
+  position: relative;
+  aspect-ratio: 410 / 370.712;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.dirigido__foto img { width: 100%; height: 100%; object-fit: cover; }
+.dirigido__tarjeta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  background: var(--gris-tarjeta);
+}
+.dirigido__icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45.5px;
+  height: 45.5px;
+  border-radius: 3px;
+  background: var(--amarillo);
+}
+/* Cada icono con su ancho de Figma respecto al cuadro amarillo de 45,5 px */
+.dirigido__icono img { height: auto; }
+.icono-talento { width: 62.27%; }
+.icono-profesionales { width: 52.3%; }
+.icono-experiencia { width: 58.98%; }
+.icono-jovenes { width: 54.33%; }
+.icono-vision-global { width: 60.8%; }
+.dirigido__tarjeta p {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.04;
+}
+
+/* ---------- Duración y horarios ---------- */
+.duracion {
+  position: relative;
+  display: flex;
+  min-height: 640px;
+  color: var(--navy);
+}
+.duracion__fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.duracion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.48) 5%, rgba(0, 0, 0, 0) 25%);
+}
+.duracion__contenido {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-top: 56px;
+  padding-bottom: 40px;
+}
+.duracion__sub {
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.04;
+}
+.duracion__datos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 16px;
+  margin-top: auto;
+  padding-top: 48px;
+  color: #fff;
+}
+.duracion__dato dt {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.04;
+}
+.duracion__dato dd {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.04;
+}
+
+/* ---------- Programa formativo ---------- */
+.programa { padding-top: 72px; }
+.programa__texto { margin-top: 24px; }
+.programa__lista { margin-top: 40px; }
+.modulo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 410 / 370.712;
+  padding: 3px 18px 22.6px 22.87px;
+  border-radius: 8px;
+  background: var(--azul-claro);
+}
+.modulo__fecha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: flex-end;
+  color: var(--navy);
+  line-height: 1.04;
+}
+.modulo__dia { font-size: 72px; font-weight: 700; }
+.modulo__dia--junto { letter-spacing: -0.02em; }
+.modulo__mes { margin-top: -0.18em; font-size: 30px; font-weight: 500; }
+.modulo__sesiones {
+  font-size: 14px;
+  line-height: 1.04;
+}
+.modulo__sesiones li { padding-bottom: 9.5px; }
+.modulo__sesiones li + li {
+  padding-top: 8.5px;
+  border-top: 0.5px solid rgba(22, 29, 53, 0.45);
+}
+.modulo__sesiones li:last-child { padding-bottom: 0; }
+
+/* Barra de desplazamiento del carrusel: línea fina hasta el borde derecho y
+   un tramo grueso que se mueve con el scroll (js/main.js). Arrastrable. */
+.barra {
+  position: relative;
+  height: 6px;
+  margin: 40px 0 0 var(--pad);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.barra.is-arrastrando { cursor: grabbing; }
+.barra::after { content: ""; position: absolute; left: 0; right: 0; top: -12px; bottom: -12px; }
+.barra::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1.5px;
+  height: 3px;
+  background: var(--azul-claro);
+}
+.barra__pulgar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 96px;
+  height: 6px;
+  background: var(--navy);
+  will-change: transform;
+}
+
+/* ---------- Profesorado ---------- */
+.profesorado { padding-top: 80px; }
+.profesorado__texto { margin-top: 24px; line-height: 1.1; }
+.profesorado__lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 40px;
+}
+.profesor {
+  position: relative;
+  aspect-ratio: 410 / 532.764;
+  border-radius: 8px;
+  overflow: hidden;
+  color: #fff;
+}
+.profesor img { width: 100%; height: 100%; object-fit: cover; }
+.profesor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(22, 29, 53, 0.7) 9.501%, rgba(22, 29, 53, 0) 38.345%);
+}
+.profesor__datos {
+  position: absolute;
+  z-index: 1;
+  left: 6.4%;
+  right: 6.4%;
+  bottom: 5.9%;
+  line-height: 1.33;
+  letter-spacing: -0.6px;
+}
+.profesor__nombre { display: block; font-size: 20px; font-weight: 600; }
+.profesor__cargo { display: block; font-size: 16px; font-weight: 400; }
+
+/* ---------- ¿Dónde estaremos? ---------- */
+.donde { padding-top: 80px; padding-bottom: 64px; }
+.donde__video { margin-top: 32px; }
+
+/* ---------- Pie ---------- */
+.pie {
+  position: relative;
+  overflow: hidden;
+  min-height: 560px;
+  padding-top: 32px;
+  background: var(--navy);
+  color: #fff;
+}
+.pie__fondo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 24px;
+  bottom: 0;
+  width: 100%;
+  height: calc(100% - 24px);
+  object-fit: cover;
+}
+.pie::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 70%;
+  background: linear-gradient(to bottom, var(--navy) 20%, rgba(22, 29, 53, 0) 65%);
+}
+.pie__contenido { position: relative; z-index: 2; }
+.pie__marcas { display: flex; align-items: flex-start; gap: 24px; }
+.pie__savills { flex: 0 0 auto; width: 60px; }
+.pie__savills img { width: 100%; }
+.pie__ibm { width: 160px; margin-top: 9px; }
+.pie__visita {
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 1.04;
+}
+.pie__visita a { font-weight: 600; color: var(--amarillo); }
+.pie__legal {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 0.5px solid #fff;
+  font-size: 10px;
+  line-height: 1.04;
+}
+.pie__leer { font-weight: 700; line-height: 1.49; text-decoration: underline; }
+.pie__enlaces {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 0.5px solid #fff;
+  font-size: 10px;
+  line-height: 1.04;
+  white-space: pre-wrap;
+}
+.pie__enlaces a { text-decoration: underline; }
+.pie__marca {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: -5.8%;
+  width: 101.4%;
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cabecera__sede[href]:hover,
+  .pie__legal a:hover,
+  .pie__enlaces a:hover { opacity: 0.75; }
+  .pie__visita a:hover { text-decoration: underline; }
+}
+
+/* =========================================================
+   Tableta (768–1023 px): adaptación provisional
+   ========================================================= */
+@media (min-width: 768px) {
+  :root { --pad: 40px; }
+  .titulo { font-size: 38px; }
+  .hero__titulo { font-size: 56px; }
+  .hero__texto { max-width: 680px; font-size: 18px; }
+  .carrusel > li { flex-basis: 44%; }
+  .dirigido__rejilla { grid-template-columns: 1fr 1fr; }
+  .profesorado__lista { grid-template-columns: repeat(3, 1fr); }
+  .profesor__nombre { font-size: 16px; }
+  .profesor__cargo { font-size: 13px; }
+  .duracion__datos { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* =========================================================
+   Escritorio (≥ 1024 px): diseño de Figma
+   --s = 1 px del diseño de 1440 px; todo escala con el ancho
+   ========================================================= */
+@media (min-width: 1024px) {
+  :root {
+    --s: calc(min(100vw, 2560px) / 1440);
+    --pad: calc(85 * var(--s));
+  }
+  .contenedor { max-width: calc(1440 * var(--s)); }
+
+  .titulo { font-size: calc(47 * var(--s)); }
+  .texto { font-size: calc(17 * var(--s)); }
+
+  /* Cabecera: logotipo a 20,86 px; sedes a 32,66 px, alineadas a 1355 px */
+  .cabecera { padding: calc(20.86 * var(--s)) var(--pad) 0; }
+  .cabecera__logo { width: calc(195 * var(--s)); }
+  .cabecera__sedes {
+    gap: calc(29.45 * var(--s));
+    padding-top: calc(11.8 * var(--s));
+    font-size: calc(17 * var(--s));
+  }
+
+  /* Portada: 1440 × 1080 en Figma; ocupa la pantalla y el bloque de texto
+     queda a 80 px del borde inferior, como en el diseño */
+  .hero { min-height: max(100svh, calc(720 * var(--s))); }
+  .hero__contenido { padding-bottom: calc(80.12 * var(--s)); }
+  .hero__titulo {
+    margin-left: calc(-5 * var(--s));
+    font-size: calc(75 * var(--s));
+  }
+  .hero__texto {
+    max-width: calc(952.15 * var(--s));
+    margin-top: calc(16.62 * var(--s));
+    font-size: calc(20 * var(--s));
+  }
+  .boton {
+    margin-top: calc(29.04 * var(--s));
+    height: calc(29.05 * var(--s));
+    padding: calc(5.3 * var(--s)) calc(12.81 * var(--s)) 0;
+    font-size: calc(16 * var(--s));
+  }
+
+  /* Introducción */
+  .intro { padding-top: calc(142.97 * var(--s)); }
+  .intro__titulo { max-width: calc(1264.16 * var(--s)); }
+  .intro__texto { margin-top: calc(31.86 * var(--s)); }
+  .video-hueco { margin-top: calc(115.67 * var(--s)); }
+
+  /* Carruseles: tarjetas de 410 px que se salen por la derecha */
+  .carrusel { padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
+
+  /* ¿Por qué hay que estar? */
+  .porque { padding-top: calc(142.96 * var(--s)); padding-bottom: calc(137.94 * var(--s)); }
+  .porque__lista { gap: calc(22.14 * var(--s)); margin-top: calc(69.83 * var(--s)); }
+  .porque__lista > li { flex: 0 0 calc(410 * var(--s)); }
+  .porque__texto {
+    left: calc(24.75 * var(--s));
+    right: auto;
+    bottom: calc(26.09 * var(--s));
+    width: calc(333.94 * var(--s));
+    font-size: calc(22 * var(--s));
+  }
+  .porque__texto--365 { width: calc(365.31 * var(--s)); }
+  .porque__texto--373 { width: calc(372.77 * var(--s)); }
+  .porque__pie { max-width: calc(844.28 * var(--s)); margin-top: calc(61.71 * var(--s)); }
+
+  /* ¿A quién va dirigido? */
+  .dirigido { padding-top: calc(103.37 * var(--s)); padding-bottom: calc(151.39 * var(--s)); }
+  .dirigido__texto { max-width: calc(842.14 * var(--s)); margin-top: calc(30.76 * var(--s)); }
+  .dirigido__rejilla {
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(22.64 * var(--s)) calc(20 * var(--s));
+    margin-top: calc(71.33 * var(--s));
+  }
+  .dirigido__tarjeta { padding: calc(21.77 * var(--s)) calc(21 * var(--s)) calc(21.74 * var(--s)) calc(21.09 * var(--s)); }
+  .dirigido__icono {
+    width: calc(45.5 * var(--s));
+    height: calc(45.5 * var(--s));
+    margin-left: calc(1.7 * var(--s));
+    border-radius: calc(3 * var(--s));
+  }
+  .dirigido__tarjeta p { max-width: calc(367.82 * var(--s)); font-size: calc(22 * var(--s)); }
+
+  /* Duración y horarios: 1440 × 1082,65 */
+  .duracion { min-height: calc(1082.65 * var(--s)); }
+  .duracion__contenido { padding-top: calc(99.84 * var(--s)); padding-bottom: calc(55.11 * var(--s)); }
+  .duracion__sub { margin-top: calc(26.12 * var(--s)); font-size: calc(22 * var(--s)); }
+  /* Cinco datos repartidos de 87 a 1355 px con 106 px entre ellos y una
+     línea blanca en medio de cada hueco */
+  .duracion__datos {
+    display: flex;
+    justify-content: space-between;
+    gap: 0;
+    padding: 0 0 0 calc(2 * var(--s));
+  }
+  .duracion__dato {
+    position: relative;
+    padding: calc(12.05 * var(--s)) 0 calc(11.51 * var(--s));
+  }
+  .duracion__dato + .duracion__dato::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(-53 * var(--s));
+    width: 1px;
+    background: #fff;
+  }
+  .duracion__dato dt { font-size: calc(22 * var(--s)); white-space: nowrap; }
+  .duracion__dato dd { margin-top: calc(11.12 * var(--s)); font-size: calc(18 * var(--s)); white-space: nowrap; }
+
+  /* Programa formativo */
+  .programa { padding-top: calc(120.69 * var(--s)); }
+  .programa__texto { margin-top: calc(27.82 * var(--s)); }
+  .programa__lista { gap: calc(20 * var(--s)); margin-top: calc(75.06 * var(--s)); }
+  .programa__lista > li { flex: 0 0 calc(410 * var(--s)); }
+  .modulo { padding: calc(3 * var(--s)) calc(18 * var(--s)) calc(22.6 * var(--s)) calc(22.87 * var(--s)); }
+  .modulo__dia { font-size: calc(100 * var(--s)); }
+  .modulo__dia--junto { letter-spacing: calc(-2 * var(--s)); }
+  .modulo__mes { margin-top: calc(-10.25 * var(--s)); font-size: calc(41 * var(--s)); }
+  .modulo__sesiones { width: calc(363 * var(--s)); font-size: calc(16 * var(--s)); }
+  .modulo__sesiones li { padding-bottom: calc(9.5 * var(--s)); }
+  .modulo__sesiones li + li { padding-top: calc(8.5 * var(--s)); }
+  .barra { height: calc(6 * var(--s)); margin-top: calc(56.81 * var(--s)); }
+  .barra::before { top: calc(1.5 * var(--s)); height: calc(3 * var(--s)); }
+  .barra__pulgar { width: calc(195 * var(--s)); height: calc(6 * var(--s)); }
+
+  /* Profesorado */
+  .profesorado { padding-top: calc(152.8 * var(--s)); }
+  .profesorado__texto { margin-top: calc(27.82 * var(--s)); }
+  .profesorado__lista { gap: calc(20 * var(--s)); margin-top: calc(71.76 * var(--s)); }
+  .profesor__datos { left: calc(26.24 * var(--s)); right: auto; bottom: calc(31.44 * var(--s)); }
+  .profesor__nombre { font-size: calc(20 * var(--s)); }
+  .profesor__cargo { font-size: calc(16 * var(--s)); }
+
+  /* ¿Dónde estaremos? */
+  .donde { padding-top: calc(152.8 * var(--s)); padding-bottom: calc(122.62 * var(--s)); }
+  .donde__video { margin-top: calc(44.33 * var(--s)); }
+
+  /* Pie: 1440 × 849,72 */
+  .pie { min-height: 0; height: calc(849.72 * var(--s)); padding-top: calc(44.49 * var(--s)); }
+  .pie__fondo { top: calc(41.11 * var(--s)); height: calc(812.26 * var(--s)); }
+  .pie::before { height: calc(558.32 * var(--s)); }
+  .pie__marcas { gap: calc(37.49 * var(--s)); }
+  .pie__savills { width: calc(82.3 * var(--s)); }
+  .pie__ibm { width: calc(226 * var(--s)); margin-top: calc(13.15 * var(--s)); }
+  .pie__visita {
+    margin-top: calc(-5.74 * var(--s));
+    text-align: right;
+    font-size: calc(20 * var(--s));
+  }
+  .pie__legal {
+    margin-top: calc(38.77 * var(--s));
+    padding-top: calc(25.94 * var(--s));
+    font-size: max(10px, calc(10 * var(--s)));
+  }
+  .pie__enlaces {
+    margin-top: calc(20.17 * var(--s));
+    padding-top: calc(12.82 * var(--s));
+    font-size: max(10px, calc(10 * var(--s)));
+  }
+  .pie__marca {
+    top: calc(647.75 * var(--s));
+    bottom: auto;
+    width: calc(1460.27 * var(--s));
+  }
+}
