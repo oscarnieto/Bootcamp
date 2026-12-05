@@ -417,9 +417,9 @@ strong.sb { font-weight: 600; }
 }
 
 /* ---------- Profesorado ----------
-   4 columnas en escritorio. Al pasar el ratón (o al enfocar la tarjeta con
-   teclado o con el dedo) sube una capa azul desde abajo. PENDIENTE: color,
-   medidas y textos de la capa según el nuevo Figma. */
+   4 columnas en escritorio, tarjetas de 309,27 × 532,76 (Figma 278:1331).
+   Al pasar el ratón (o al enfocar la tarjeta con teclado o con el dedo)
+   sube desde abajo la capa azul con la cita (animación pedida expresamente). */
 .profesorado { padding-top: 80px; padding-bottom: 80px; }
 .profesorado__texto { margin-top: 24px; line-height: 1.1; }
 .profesorado__lista {
@@ -430,7 +430,7 @@ strong.sb { font-weight: 600; }
 }
 .profesor {
   position: relative;
-  aspect-ratio: 410 / 532.764;
+  aspect-ratio: 309.267 / 532.764;
   border-radius: 8px;
   overflow: hidden;
   color: #fff;
@@ -460,17 +460,28 @@ strong.sb { font-weight: 600; }
   z-index: 2;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: 10px;
-  padding: 8%;
-  background: rgba(22, 29, 53, 0.92);
+  justify-content: space-between;
+  padding: 8px 10px 14px;
+  background: var(--navy);
   transform: translateY(101%);
   transition: transform 0.7s var(--curva);
 }
 .profesor:hover .profesor__capa,
 .profesor:focus-within .profesor__capa { transform: none; }
-.profesor__capa-nombre { font-size: 14px; font-weight: 600; line-height: 1.2; }
-.profesor__capa-texto { font-size: 12px; line-height: 1.3; opacity: 0.85; }
+/* Comillas amarillas arriba y la cita en Playfair Display abajo */
+.profesor__comillas {
+  color: var(--amarillo);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+}
+.profesor__cita {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.03;
+}
 
 /* ---------- ¿Dónde estaremos? (mapa) ---------- */
 .donde {
@@ -683,6 +694,9 @@ strong.sb { font-weight: 600; }
   .profesorado__lista { grid-template-columns: repeat(3, 1fr); }
   .profesor__nombre { font-size: 16px; }
   .profesor__cargo { font-size: 13px; }
+  .profesor__capa { padding: 12px 14px 20px 16px; }
+  .profesor__comillas { font-size: 52px; }
+  .profesor__cita { font-size: 20px; }
   .duracion__datos { grid-template-columns: repeat(3, 1fr); }
 
   /* E19: sección a pantalla completa. Sube lo que sobra por arriba para que,
@@ -828,20 +842,23 @@ strong.sb { font-weight: 600; }
   .barra::before { top: calc(1.5 * var(--s)); height: calc(3 * var(--s)); }
   .barra__pulgar { width: calc(195 * var(--s)); height: calc(6 * var(--s)); }
 
-  /* Profesorado: 4 columnas (nuevo Figma, pendiente de revisar medidas) */
+  /* Profesorado: 4 tarjetas de 309,27 px en los 1270 px de contenido
+     (10,98 px entre ellas) */
   .profesorado { padding-top: calc(152.8 * var(--s)); padding-bottom: 0; }
   .profesorado__texto { margin-top: calc(27.82 * var(--s)); }
   .profesorado__lista {
     grid-template-columns: repeat(4, 1fr);
-    gap: calc(20 * var(--s));
+    gap: calc(10.98 * var(--s));
     margin-top: calc(71.76 * var(--s));
   }
-  .profesor__datos { left: calc(24 * var(--s)); right: calc(24 * var(--s)); bottom: calc(26 * var(--s)); }
+  .profesor__datos { left: calc(26.24 * var(--s)); right: calc(20 * var(--s)); bottom: calc(31.44 * var(--s)); }
   .profesor__nombre { font-size: calc(20 * var(--s)); }
   .profesor__cargo { font-size: calc(16 * var(--s)); }
-  .profesor__capa { gap: calc(12 * var(--s)); padding: calc(24 * var(--s)) calc(24 * var(--s)) calc(26 * var(--s)); }
-  .profesor__capa-nombre { font-size: calc(20 * var(--s)); }
-  .profesor__capa-texto { font-size: calc(15 * var(--s)); }
+  /* Capa: comillas a 15,69 px del borde superior y la cita a 26,84 px del
+     inferior, ambas a 22,43 px del borde izquierdo */
+  .profesor__capa { padding: calc(15.69 * var(--s)) calc(18.25 * var(--s)) calc(26.84 * var(--s)) calc(22.43 * var(--s)); }
+  .profesor__comillas { font-size: calc(70 * var(--s)); letter-spacing: calc(-2.1 * var(--s)); }
+  .profesor__cita { max-width: calc(268.59 * var(--s)); font-size: calc(31 * var(--s)); }
 
   /* ¿Dónde estaremos? */
   .donde { padding-top: calc(152.8 * var(--s)); padding-bottom: calc(122.62 * var(--s)); }
