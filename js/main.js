@@ -143,42 +143,6 @@
   });
 
 
-  /* ---------- Profesorado: capa que entra por el lado del cursor ----------
-     Al entrar el ratón en una tarjeta, la capa azul con la cita aparece desde
-     el lado por el que ha entrado (arriba, derecha, abajo o izquierda) y, al
-     salir, se va por el lado por el que sale. Con teclado o al tocar, la capa
-     sube desde abajo (CSS). */
-  var listaProfes = document.querySelector('.profesorado__lista');
-  if (listaProfes && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    listaProfes.classList.add('js-lado');
-    var ladoDe = function (tarjeta, e) {
-      var r = tarjeta.getBoundingClientRect();
-      // Posición del cursor respecto al centro, normalizada al tamaño de la tarjeta
-      var x = (e.clientX - r.left - r.width / 2) / (r.width / 2);
-      var y = (e.clientY - r.top - r.height / 2) / (r.height / 2);
-      if (Math.abs(x) > Math.abs(y)) return x > 0 ? 'derecha' : 'izquierda';
-      return y > 0 ? 'abajo' : 'arriba';
-    };
-    listaProfes.querySelectorAll('.profesor').forEach(function (tarjeta) {
-      var capa = tarjeta.querySelector('.profesor__capa');
-      if (!capa) return;
-      tarjeta.addEventListener('pointerenter', function (e) {
-        if (e.pointerType !== 'mouse') return;
-        // Coloca la capa en el lado de entrada sin animar y luego la trae
-        capa.style.transition = 'none';
-        capa.setAttribute('data-lado', ladoDe(tarjeta, e));
-        void capa.offsetWidth;
-        capa.style.transition = '';
-        tarjeta.classList.add('is-encima');
-      });
-      tarjeta.addEventListener('pointerleave', function (e) {
-        if (e.pointerType !== 'mouse') return;
-        capa.setAttribute('data-lado', ladoDe(tarjeta, e));
-        tarjeta.classList.remove('is-encima');
-      });
-    });
-  }
-
   /* ---------- Mapa de «¿Dónde estaremos?» ----------
      MapLibre con el mapa de OpenFreeMap (gratuito y sin clave), estilo
      «positron» sin las capas de texto: sin nombres de calles ni etiquetas.
