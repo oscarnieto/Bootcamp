@@ -470,7 +470,13 @@ strong.sb { font-weight: 600; }
   transform: translateY(101%);
   transition: transform 0.7s var(--curva);
 }
-.profesor:hover .profesor__capa,
+/* Entra y sale por el lado por el que entra y sale el cursor (js/main.js,
+   pedido expresamente). Sin JS, con teclado o al tocar, sube desde abajo. */
+.profesor__capa[data-lado="arriba"] { transform: translateY(-101%); }
+.profesor__capa[data-lado="derecha"] { transform: translateX(101%); }
+.profesor__capa[data-lado="izquierda"] { transform: translateX(-101%); }
+.profesorado__lista:not(.js-lado) .profesor:hover .profesor__capa,
+.profesor.is-encima .profesor__capa,
 .profesor:focus-within .profesor__capa { transform: none; }
 /* Comillas amarillas arriba y la cita en Playfair Display abajo */
 .profesor__comillas {
