@@ -237,7 +237,7 @@ strong.sb { font-weight: 600; }
   left: 7%;
   right: 7%;
   bottom: 5%;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.04;
 }
@@ -288,7 +288,7 @@ strong.sb { font-weight: 600; }
 .icono-jovenes { width: 54.33%; }
 .icono-vision-global { width: 60.8%; }
 .dirigido__tarjeta p {
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.04;
 }
@@ -756,7 +756,7 @@ strong.sb { font-weight: 600; }
   .carrusel { padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
 
   /* ¿Por qué hay que estar? Tarjetas más estrechas que en Figma (340 px en
-     lugar de 410) y texto algo menor (19 px en lugar de 22), pedido expresamente */
+     lugar de 410) y texto menor (16 px en lugar de 22), pedido expresamente */
   .porque { padding-top: calc(142.96 * var(--s)); padding-bottom: calc(137.94 * var(--s)); }
   .porque__lista { gap: calc(22.14 * var(--s)); margin-top: calc(69.83 * var(--s)); }
   .porque__lista > li { flex: 0 0 calc(340 * var(--s)); }
@@ -764,11 +764,11 @@ strong.sb { font-weight: 600; }
     left: calc(24.75 * var(--s));
     right: calc(24.75 * var(--s));
     bottom: calc(26.09 * var(--s));
-    font-size: calc(19 * var(--s));
+    font-size: calc(16 * var(--s));
   }
   .porque__pie { max-width: calc(844.28 * var(--s)); margin-top: calc(61.71 * var(--s)); }
 
-  /* ¿A quién va dirigido? Texto de las tarjetas a 19 px (en Figma, 22) */
+  /* ¿A quién va dirigido? Texto de las tarjetas a 16 px (en Figma, 22) */
   .dirigido { padding-top: calc(103.37 * var(--s)); padding-bottom: calc(151.39 * var(--s)); }
   .dirigido__texto { max-width: calc(842.14 * var(--s)); margin-top: calc(30.76 * var(--s)); }
   .dirigido__rejilla {
@@ -783,7 +783,7 @@ strong.sb { font-weight: 600; }
     margin-left: calc(1.7 * var(--s));
     border-radius: calc(3 * var(--s));
   }
-  .dirigido__tarjeta p { max-width: calc(367.82 * var(--s)); font-size: calc(19 * var(--s)); }
+  .dirigido__tarjeta p { max-width: calc(367.82 * var(--s)); font-size: calc(16 * var(--s)); }
 
   /* Duración y horarios: a pantalla completa (pedido expresamente) */
   .duracion__contenido { padding-top: calc(99.84 * var(--s)); padding-bottom: calc(55.11 * var(--s)); }
