@@ -7,6 +7,7 @@
 - **Cada vez que se haga un cambio**, terminar la respuesta con el enlace de GitHub Pages para verlo, con `?v=<hash corto del commit>` al final para evitar la caché (p. ej. `https://oscarnieto.github.io/Bootcamp/?v=a1b2c3d`). Si el cambio es en otra página, enlazar esa página.
 - GitHub Pages deja los CSS y JS 10 minutos en la caché del navegador y el `?v=` del enlace solo renueva la página: al cambiar `css/estilos.css` o `js/main.js`, actualizar el `?v=AAAAMMDDhhmm` de su `<link>`/`<script>` en **todas** las páginas HTML para que el cambio se vea al momento.
 - Antes de dar el enlace, esperar a que el despliegue termine: consultar `https://api.github.com/repos/oscarnieto/Bootcamp/actions/runs?per_page=1` hasta que `head_sha` coincida con el commit subido y `status` sea `completed` (si `conclusion` no es `success`, avisar).
+- Esa API, sin autenticar, solo admite 60 consultas por hora: consultar como mucho cada 30 s y con una sola espera a la vez (parar la anterior al subir otro commit). Si se agota, comprobar el despliegue mirando que la página publicada ya pida el `?v=` nuevo de `css/estilos.css`.
 
 ## Estructura
 
