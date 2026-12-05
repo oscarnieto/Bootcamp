@@ -455,6 +455,9 @@ strong.sb { font-weight: 600; }
   bottom: 6%;
   line-height: 1.33;
   letter-spacing: -0.6px;
+  /* Nombre y cargo un 5 % más pequeños que el resto de textos (pedido
+     expresamente): 0,95 × 0,95 del tamaño de Figma */
+  --t: 0.9025;
 }
 .profesor__nombre { display: block; font-size: calc(14px * var(--t)); font-weight: 600; }
 .profesor__cargo { display: block; font-size: calc(11px * var(--t)); font-weight: 400; }
