@@ -452,12 +452,12 @@ strong.sb { font-weight: 600; }
   z-index: 1;
   left: 8%;
   right: 8%;
-  bottom: 6%;
+  bottom: 4%;
   line-height: 1.33;
   letter-spacing: -0.6px;
-  /* Nombre y cargo un 5 % más pequeños que el resto de textos (pedido
-     expresamente): 0,95 × 0,95 del tamaño de Figma */
-  --t: 0.9025;
+  /* Nombre y cargo dos veces un 5 % más pequeños que el resto de textos
+     (pedido expresamente): 0,95 × 0,95 × 0,95 del tamaño de Figma */
+  --t: 0.857375;
 }
 .profesor__nombre { display: block; font-size: calc(14px * var(--t)); font-weight: 600; }
 .profesor__cargo { display: block; font-size: calc(11px * var(--t)); font-weight: 400; }
@@ -860,7 +860,8 @@ strong.sb { font-weight: 600; }
     gap: calc(10.98 * var(--s));
     margin-top: calc(71.76 * var(--s));
   }
-  .profesor__datos { left: calc(26.24 * var(--s)); right: calc(20 * var(--s)); bottom: calc(31.44 * var(--s)); }
+  /* 10 px más abajo que en Figma (31,44), pedido expresamente */
+  .profesor__datos { left: calc(26.24 * var(--s)); right: calc(20 * var(--s)); bottom: calc(21.44 * var(--s)); }
   .profesor__nombre { font-size: calc(20 * var(--t) * var(--s)); }
   .profesor__cargo { font-size: calc(16 * var(--t) * var(--s)); }
   /* Capa: comillas a 15,69 px del borde superior y la cita a 26,84 px del
