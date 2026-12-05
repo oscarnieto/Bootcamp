@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-sk-lerp="0.08">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-CwWbBf7jQqvh/bJnN8zix/pIAcILUmqMV5j4DXi/Lmo='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-CwWbBf7jQqvh/bJnN8zix/pIAcILUmqMV5j4DXi/Lmo='; style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://tiles.openfreemap.org; worker-src blob:; child-src blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Bootcamp Real Estate | Savills</title>
   <meta name="description" content="El Bootcamp de Savills es una formación intensiva para apoyar a los principales players del sector inmobiliario en el desarrollo de las capacidades que necesitan sus equipos.">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
 
   <!-- CSS del proyecto (diseño) -->
-  <link rel="stylesheet" href="css/estilos.css?v=202612041500">
+  <link rel="stylesheet" href="css/estilos.css?v=202612051330">
 </head>
 <body>
+
+  <!-- E07: barra de progreso de la página -->
+  <div class="progreso" data-progress="page" aria-hidden="true"></div>
 
   <header class="cabecera">
     <a class="cabecera__logo" href="#inicio" aria-label="Bootcamp Real Estate, ir al inicio">
@@ -39,86 +42,93 @@
     <section class="hero" id="inicio">
       <div class="hero__fondo pendiente" aria-hidden="true"><span>PENDIENTE · imagen o vídeo de portada</span></div>
       <div class="contenedor hero__contenido">
-        <h1 class="hero__titulo">Bootcamp Real Estate<span class="punto">.</span></h1>
-        <p class="hero__texto">El Bootcamp de Savills es una formación intensiva creada con el objetivo de apoyar a los principales players del sector inmobiliario en el desarrollo de las capacidades que necesitan sus equipos, impartido por profesionales de una de las empresas líderes de Real Estate.</p>
+        <h1 class="hero__titulo" data-reveal="lines" data-delay="0.2">Bootcamp Real Estate<span class="punto">.</span></h1>
+        <p class="hero__texto" data-lineas-izq data-delay="0.4">El Bootcamp de Savills es una formación intensiva creada con el objetivo de apoyar a los principales players del sector inmobiliario en el desarrollo de las capacidades que necesitan sus equipos, impartido por profesionales de una de las empresas líderes de Real Estate.</p>
         <a class="boton" href="#bootcamp">Más información</a>
       </div>
     </section>
 
-    <!-- INTRODUCCIÓN + VÍDEO -->
+    <!-- INTRODUCCIÓN: frase con E11 y texto por líneas -->
     <section class="intro" id="bootcamp">
       <div class="contenedor">
-        <h2 class="titulo intro__titulo">En un mundo en constante cambio, aprender de manera rápida, práctica y eficaz es la única forma de adueñarse del futuro.</h2>
+        <h2 class="titulo intro__titulo" data-reveal="fade-chars">En un mundo en constante cambio, aprender de manera rápida, práctica y eficaz es la única forma de adueñarse del futuro.</h2>
         <div class="texto intro__texto">
-          <p>Creemos en un aprendizaje activo y de aplicación inmediata.</p>
-          <p>Por todo ello Savills ha ideado el Real Estate Bootcamp, una formación con un temario muy concentrado para generar un impacto profundo, positivo y duradero sobre las empresas y la sociedad a través de la excelencia profesional, la integridad y el espíritu de servicio.</p>
-          <p>El objetivo del Real Estate Bootcamp es llevar el conocimiento de la empresa reconocida a todas aquellas jóvenes promesas del sector.</p>
+          <p data-lineas-izq>Creemos en un aprendizaje activo y de aplicación inmediata.</p>
+          <p data-lineas-izq>Por todo ello Savills ha ideado el Real Estate Bootcamp, una formación con un temario muy concentrado para generar un impacto profundo, positivo y duradero sobre las empresas y la sociedad a través de la excelencia profesional, la integridad y el espíritu de servicio.</p>
+          <p data-lineas-izq>El objetivo del Real Estate Bootcamp es llevar el conocimiento de la empresa reconocida a todas aquellas jóvenes promesas del sector.</p>
         </div>
-        <div class="video-hueco pendiente"><span>PENDIENTE · vídeo</span></div>
+      </div>
+    </section>
+
+    <!-- Vídeo: marco que se abre a pantalla completa (E19). El recorte inicial
+         se calcula en js/main.js para que empiece con el tamaño de Figma -->
+    <section class="video-sec">
+      <div class="video-sec__marco pendiente" data-expand="11.4% 5.9%" data-pin data-length="150%" data-mobile="off">
+        <span>PENDIENTE · vídeo</span>
       </div>
     </section>
 
     <!-- ¿POR QUÉ HAY QUE ESTAR? -->
     <section class="porque" aria-labelledby="porque-titulo">
       <div class="contenedor">
-        <h2 class="titulo" id="porque-titulo">¿Por qué hay que estar?</h2>
+        <h2 class="titulo" id="porque-titulo" data-reveal="lines">¿Por qué hay que estar?</h2>
       </div>
-      <ul class="carrusel porque__lista" id="carrusel-porque" data-carrusel data-lenis-prevent aria-label="Por qué hay que estar">
+      <ul class="carrusel porque__lista" id="carrusel-porque" data-carrusel aria-label="Por qué hay que estar">
         <li class="porque__tarjeta">
           <picture>
             <source type="image/avif" srcset="img/por-especializada.avif">
             <img src="img/por-especializada.jpg" width="820" height="1048" alt="" loading="lazy">
           </picture>
-          <p class="porque__texto">Formación 100% especializada en Real Estate</p>
+          <p class="porque__texto" data-lineas-izq>Formación 100% especializada en Real Estate</p>
         </li>
         <li class="porque__tarjeta porque__tarjeta--experiencia">
           <picture>
             <source type="image/avif" srcset="img/por-experiencia.avif">
             <img src="img/por-experiencia.jpg" width="820" height="1048" alt="" loading="lazy">
           </picture>
-          <p class="porque__texto porque__texto--365">+20 años de experiencia formativa</p>
+          <p class="porque__texto" data-lineas-izq>+20 años de experiencia formativa</p>
         </li>
         <li class="porque__tarjeta porque__tarjeta--casos">
           <picture>
             <source type="image/avif" srcset="img/por-casos.avif">
             <img src="img/por-casos.jpg" width="820" height="1048" alt="" loading="lazy">
           </picture>
-          <p class="porque__texto porque__texto--373">Análisis de casos reales de éxito</p>
+          <p class="porque__texto" data-lineas-izq>Análisis de casos reales de éxito</p>
         </li>
         <li class="porque__tarjeta porque__tarjeta--profesionales">
           <picture>
             <source type="image/avif" srcset="img/por-profesionales.avif">
             <img src="img/por-profesionales.jpg" width="820" height="1048" alt="" loading="lazy">
           </picture>
-          <p class="porque__texto">Impartido por prestigiosos profesionales con gran experiencia en el ámbito docente en reconocidas escuelas de negocio y en el máster interno de Savills</p>
+          <p class="porque__texto" data-lineas-izq>Impartido por prestigiosos profesionales con gran experiencia en el ámbito docente en reconocidas escuelas de negocio y en el máster interno de Savills</p>
         </li>
         <li class="porque__tarjeta porque__tarjeta--suave">
           <picture>
             <source type="image/avif" srcset="img/por-encuentros.avif">
             <img src="img/por-encuentros.jpg" width="820" height="1048" alt="" loading="lazy">
           </picture>
-          <p class="porque__texto">Asistencia a encuentros<br>inmobiliarios de vanguardia</p>
+          <p class="porque__texto" data-lineas-izq>Asistencia a encuentros inmobiliarios de vanguardia</p>
         </li>
         <li class="porque__tarjeta porque__tarjeta--suave">
           <picture>
             <source type="image/avif" srcset="img/por-networking.avif">
             <img src="img/por-networking.jpg" width="820" height="1048" alt="" loading="lazy">
           </picture>
-          <p class="porque__texto">Negocio y networking<br>presencial</p>
+          <p class="porque__texto" data-lineas-izq>Negocio y networking presencial</p>
         </li>
       </ul>
       <div class="contenedor">
-        <p class="texto porque__pie">Bootcamp es un programa de capacitación diseñado para que el alumno logre unos conocimientos especializados para llevarlos a la práctica de una manera muy rápida, además de crear un punto de encuentro con las Organizaciones para crecer en talento y favorecer el networking.</p>
+        <p class="texto porque__pie" data-lineas-izq>Bootcamp es un programa de capacitación diseñado para que el alumno logre unos conocimientos especializados para llevarlos a la práctica de una manera muy rápida, además de crear un punto de encuentro con las Organizaciones para crecer en talento y favorecer el networking.</p>
       </div>
     </section>
 
     <!-- ¿A QUIÉN VA DIRIGIDO? -->
     <section class="dirigido" aria-labelledby="dirigido-titulo">
       <div class="contenedor">
-        <h2 class="titulo" id="dirigido-titulo">¿A quién va dirigido?</h2>
+        <h2 class="titulo" id="dirigido-titulo" data-reveal="lines">¿A quién va dirigido?</h2>
         <div class="texto dirigido__texto">
-          <p>El Bootcamp de Savills está dirigido a un grupo exclusivo de profesionales que tengan menos de tres años de experiencia laboral y menos de 30 años, que trabajen en los principales players del sector inmobiliario y tengan un alto potencial de crecimiento y desarrollo dentro de la Organización en la que trabajan.</p>
-          <p>Los asistentes se relacionarán con los futuros líderes de otras compañías para crear vínculos a largo plazo entre el talento joven actual del sector.</p>
+          <p data-lineas-izq>El Bootcamp de Savills está dirigido a un grupo exclusivo de profesionales que tengan menos de tres años de experiencia laboral y menos de 30 años, que trabajen en los principales players del sector inmobiliario y tengan un alto potencial de crecimiento y desarrollo dentro de la Organización en la que trabajan.</p>
+          <p data-lineas-izq>Los asistentes se relacionarán con los futuros líderes de otras compañías para crear vínculos a largo plazo entre el talento joven actual del sector.</p>
         </div>
         <ul class="dirigido__rejilla">
           <li class="dirigido__foto">
@@ -129,43 +139,44 @@
           </li>
           <li class="dirigido__tarjeta">
             <span class="dirigido__icono"><img class="icono-talento" src="icons/icono-talento.svg" width="28.333" height="26.4385" alt=""></span>
-            <p>Talento clave de las Organizaciones del sector Real Estate que se quiera fidelizar</p>
+            <p data-lineas-izq>Talento clave de las Organizaciones del sector Real Estate que se quiera fidelizar</p>
           </li>
           <li class="dirigido__tarjeta">
             <span class="dirigido__icono"><img class="icono-profesionales" src="icons/icono-profesionales.svg" width="23.7946" height="26.4385" alt=""></span>
-            <p>Profesionales con una base previa de conocimiento del negocio inmobiliario</p>
+            <p data-lineas-izq>Profesionales con una base previa de conocimiento del negocio inmobiliario</p>
           </li>
           <li class="dirigido__tarjeta">
             <span class="dirigido__icono"><img class="icono-experiencia" src="icons/icono-experiencia.svg" width="26.8347" height="21.4678" alt=""></span>
-            <p>Experiencia profesional mínima de 6 meses y máxima de 3 años</p>
+            <p data-lineas-izq>Experiencia profesional mínima de 6 meses y máxima de 3 años</p>
           </li>
           <li class="dirigido__tarjeta">
             <span class="dirigido__icono"><img class="icono-jovenes" src="icons/icono-jovenes.svg" width="24.7201" height="25.8165" alt=""></span>
-            <p>Jóvenes de menos de 30 años</p>
+            <p data-lineas-izq>Jóvenes de menos de 30 años</p>
           </li>
           <li class="dirigido__tarjeta">
             <span class="dirigido__icono"><img class="icono-vision-global" src="icons/icono-vision-global.svg" width="27.6636" height="27.469" alt=""></span>
-            <p>Personas que quieran adquirir una visión global inmobiliaria como parte de su desarrollo de carrera</p>
+            <p data-lineas-izq>Personas que quieran adquirir una visión global inmobiliaria como parte de su desarrollo de carrera</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- DURACIÓN Y HORARIOS -->
+    <!-- DURACIÓN Y HORARIOS: pantalla completa con la imagen en parallax (E16) -->
     <section class="duracion" aria-labelledby="duracion-titulo">
-      <picture>
-        <source type="image/avif" srcset="img/duracion.avif">
-        <img class="duracion__fondo" src="img/duracion.jpg" width="2880" height="2164" alt="" loading="lazy">
-      </picture>
+      <div class="duracion__marco" data-image-move="20">
+        <picture>
+          <source type="image/avif" srcset="img/duracion.avif">
+          <img src="img/duracion.jpg" width="2880" height="2164" alt="" loading="lazy">
+        </picture>
+      </div>
       <div class="contenedor duracion__contenido">
-        <h2 class="titulo duracion__titulo" id="duracion-titulo">Duración y horarios</h2>
-        <p class="duracion__sub">9 sesiones + acto de clausura. 1 a la semana</p>
+        <h2 class="titulo duracion__titulo" id="duracion-titulo" data-reveal="lines">Duración y horarios</h2>
+        <p class="duracion__sub" data-lineas-izq>9 sesiones + acto de clausura. 1 a la semana</p>
         <dl class="duracion__datos">
           <div class="duracion__dato"><dt>Periodo</dt><dd>19 Febrero - 22 Abril 2026</dd></div>
           <div class="duracion__dato"><dt>Duración</dt><dd>9 semanas + acto de clausura</dd></div>
           <div class="duracion__dato"><dt>Horario</dt><dd>18:00h - 20:30h</dd></div>
-          <!-- PENDIENTE: enlace de «Ver mapa» -->
-          <div class="duracion__dato"><dt>Lugar</dt><dd>Ver mapa</dd></div>
+          <div class="duracion__dato"><dt>Lugar</dt><dd><a class="duracion__enlace" href="#donde">Ver mapa</a></dd></div>
           <div class="duracion__dato"><dt>Modalidad</dt><dd>Presencial **</dd></div>
         </dl>
       </div>
@@ -174,13 +185,13 @@
     <!-- PROGRAMA FORMATIVO -->
     <section class="programa" aria-labelledby="programa-titulo">
       <div class="contenedor">
-        <h2 class="titulo" id="programa-titulo">Programa formativo</h2>
+        <h2 class="titulo" id="programa-titulo" data-reveal="lines">Programa formativo</h2>
         <div class="texto programa__texto">
-          <p>Al finalizar el Bootcamp <strong class="sb">los alumnos tendrán una visión integral de todos los mercados que componen el Real Estate,</strong> con <strong class="sb">información actualizada sobre las últimas tendencias y tecnologías</strong> y formarán parte del colectivo de profesionales de mayor proyección en el sector.</p>
-          <p><strong>Los módulos que componen el programa son:</strong></p>
+          <p data-lineas-izq>Al finalizar el Bootcamp <strong class="sb">los alumnos tendrán una visión integral de todos los mercados que componen el Real Estate,</strong> con <strong class="sb">información actualizada sobre las últimas tendencias y tecnologías</strong> y formarán parte del colectivo de profesionales de mayor proyección en el sector.</p>
+          <p data-lineas-izq><strong>Los módulos que componen el programa son:</strong></p>
         </div>
       </div>
-      <ul class="carrusel programa__lista" id="carrusel-programa" data-carrusel data-lenis-prevent aria-label="Módulos del programa">
+      <ul class="carrusel programa__lista" id="carrusel-programa" data-carrusel aria-label="Módulos del programa">
         <li class="modulo">
           <p class="modulo__fecha"><span class="modulo__dia">18</span> <span class="modulo__mes">FEB</span></p>
           <ul class="modulo__sesiones">
@@ -221,64 +232,195 @@
       <div class="barra" data-carrusel-barra="carrusel-programa" aria-hidden="true"><span class="barra__pulgar"></span></div>
     </section>
 
-    <!-- PROFESORADO -->
+    <!-- PROFESORADO: 4 columnas. PENDIENTE: 9 de las 12 personas repiten las
+         3 que hay en Figma; la capa azul al pasar el ratón es provisional
+         hasta tener acceso al nuevo Figma -->
     <section class="profesorado" aria-labelledby="profesorado-titulo">
       <div class="contenedor">
-        <h2 class="titulo" id="profesorado-titulo">Profesorado</h2>
-        <p class="texto profesorado__texto">El Bootcamp es impartido por expertos de Savills, con gran experiencia en el ámbito docente en reconocidas escuelas de negocio y en las XXIII ediciones del Máster Interno en Real Estate de Savills, galardonado con el Premio ASPRIMA-SIMA 2021 a la mejor iniciativa empresarial de formación.</p>
+        <h2 class="titulo" id="profesorado-titulo" data-reveal="lines">Profesorado</h2>
+        <p class="texto profesorado__texto" data-lineas-izq>El Bootcamp es impartido por expertos de Savills, con gran experiencia en el ámbito docente en reconocidas escuelas de negocio y en las XXIII ediciones del Máster Interno en Real Estate de Savills, galardonado con el Premio ASPRIMA-SIMA 2021 a la mejor iniciativa empresarial de formación.</p>
         <ul class="profesorado__lista">
-          <li class="profesor">
+          <li class="profesor" tabindex="0">
             <picture>
               <source type="image/avif" srcset="img/prof-pascual-sanchiz.avif">
               <img src="img/prof-pascual-sanchiz.jpg" width="820" height="1066" alt="" loading="lazy">
             </picture>
-            <p class="profesor__datos"><span class="profesor__nombre">Jaime Pascual-Sanchiz</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+            <p class="profesor__datos" data-lineas-izq><span class="profesor__nombre">Jaime Pascual-Sanchiz</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+            <div class="profesor__capa">
+              <p class="profesor__capa-nombre">Jaime Pascual-Sanchiz</p>
+              <p class="profesor__capa-texto">PENDIENTE · texto de la capa (nuevo Figma)</p>
+            </div>
           </li>
-          <li class="profesor">
+          <li class="profesor" tabindex="0">
             <picture>
               <source type="image/avif" srcset="img/prof-campoy.avif">
               <img src="img/prof-campoy.jpg" width="820" height="1066" alt="" loading="lazy">
             </picture>
-            <p class="profesor__datos"><span class="profesor__nombre">Alejandro Campoy</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+            <p class="profesor__datos" data-lineas-izq><span class="profesor__nombre">Alejandro Campoy</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+            <div class="profesor__capa">
+              <p class="profesor__capa-nombre">Alejandro Campoy</p>
+              <p class="profesor__capa-texto">PENDIENTE · texto de la capa (nuevo Figma)</p>
+            </div>
           </li>
-          <li class="profesor">
+          <li class="profesor" tabindex="0">
             <picture>
               <source type="image/avif" srcset="img/prof-espadas.avif">
               <img src="img/prof-espadas.jpg" width="820" height="1066" alt="" loading="lazy">
             </picture>
-            <p class="profesor__datos"><span class="profesor__nombre">Luis Espadas</span> <span class="profesor__cargo">Executive Director. Head of Retail</span></p>
+            <p class="profesor__datos" data-lineas-izq><span class="profesor__nombre">Luis Espadas</span> <span class="profesor__cargo">Executive Director. Head of Retail</span></p>
+            <div class="profesor__capa">
+              <p class="profesor__capa-nombre">Luis Espadas</p>
+              <p class="profesor__capa-texto">PENDIENTE · texto de la capa (nuevo Figma)</p>
+            </div>
+          </li>
+          <li class="profesor" tabindex="0">
+            <picture>
+              <source type="image/avif" srcset="img/prof-pascual-sanchiz.avif">
+              <img src="img/prof-pascual-sanchiz.jpg" width="820" height="1066" alt="" loading="lazy">
+            </picture>
+            <p class="profesor__datos" data-lineas-izq><span class="profesor__nombre">Jaime Pascual-Sanchiz</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+            <div class="profesor__capa">
+              <p class="profesor__capa-nombre">Jaime Pascual-Sanchiz</p>
+              <p class="profesor__capa-texto">PENDIENTE · texto de la capa (nuevo Figma)</p>
+            </div>
+          </li>
+          <li class="profesor" tabindex="0">
+            <picture>
+              <source type="image/avif" srcset="img/prof-campoy.avif">
+              <img src="img/prof-campoy.jpg" width="820" height="1066" alt="" loading="lazy">
+            </picture>
+            <p class="profesor__datos" data-lineas-izq><span class="profesor__nombre">Alejandro Campoy</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+            <div class="profesor__capa">
+              <p class="profesor__capa-nombre">Alejandro Campoy</p>
+              <p class="profesor__capa-texto">PENDIENTE · texto de la capa (nuevo Figma)</p>
+            </div>
+          </li>
+          <li class="profesor" tabindex="0">
+            <picture>
+              <source type="image/avif" srcset="img/prof-espadas.avif">
+              <img src="img/prof-espadas.jpg" width="820" height="1066" alt="" loading="lazy">
+            </picture>
+            <p class="profesor__datos" data-lineas-izq><span class="profesor__nombre">Luis Espadas</span> <span class="profesor__cargo">Executive Director. Head of Retail</span></p>
+            <div class="profesor__capa">
+              <p class="profesor__capa-nombre">Luis Espadas</p>
+              <p class="profesor__capa-texto">PENDIENTE · texto de la capa (nuevo Figma)</p>
+            </div>
+          </li>
+          <li class="profesor" tabindex="0">
+            <picture>
+              <source type="image/avif" srcset="img/prof-pascual-sanchiz.avif">
+              <img src="img/prof-pascual-sanchiz.jpg" width="820" height="1066" alt="" loading="lazy">
+            </picture>
+            <p class="profesor__datos" data-lineas-izq><span class="profesor__nombre">Jaime Pascual-Sanchiz</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+            <div class="profesor__capa">
+              <p class="profesor__capa-nombre">Jaime Pascual-Sanchiz</p>
+              <p class="profesor__capa-texto">PENDIENTE · texto de la capa (nuevo Figma)</p>
+            </div>
+          </li>
+          <li class="profesor" tabindex="0">
+            <picture>
+              <source type="image/avif" srcset="img/prof-campoy.avif">
+              <img src="img/prof-campoy.jpg" width="820" height="1066" alt="" loading="lazy">
+            </picture>
+            <p class="profesor__datos" data-lineas-izq><span class="profesor__nombre">Alejandro Campoy</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+            <div class="profesor__capa">
+              <p class="profesor__capa-nombre">Alejandro Campoy</p>
+              <p class="profesor__capa-texto">PENDIENTE · texto de la capa (nuevo Figma)</p>
+            </div>
+          </li>
+          <li class="profesor" tabindex="0">
+            <picture>
+              <source type="image/avif" srcset="img/prof-espadas.avif">
+              <img src="img/prof-espadas.jpg" width="820" height="1066" alt="" loading="lazy">
+            </picture>
+            <p class="profesor__datos" data-lineas-izq><span class="profesor__nombre">Luis Espadas</span> <span class="profesor__cargo">Executive Director. Head of Retail</span></p>
+            <div class="profesor__capa">
+              <p class="profesor__capa-nombre">Luis Espadas</p>
+              <p class="profesor__capa-texto">PENDIENTE · texto de la capa (nuevo Figma)</p>
+            </div>
+          </li>
+          <li class="profesor" tabindex="0">
+            <picture>
+              <source type="image/avif" srcset="img/prof-pascual-sanchiz.avif">
+              <img src="img/prof-pascual-sanchiz.jpg" width="820" height="1066" alt="" loading="lazy">
+            </picture>
+            <p class="profesor__datos" data-lineas-izq><span class="profesor__nombre">Jaime Pascual-Sanchiz</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+            <div class="profesor__capa">
+              <p class="profesor__capa-nombre">Jaime Pascual-Sanchiz</p>
+              <p class="profesor__capa-texto">PENDIENTE · texto de la capa (nuevo Figma)</p>
+            </div>
+          </li>
+          <li class="profesor" tabindex="0">
+            <picture>
+              <source type="image/avif" srcset="img/prof-campoy.avif">
+              <img src="img/prof-campoy.jpg" width="820" height="1066" alt="" loading="lazy">
+            </picture>
+            <p class="profesor__datos" data-lineas-izq><span class="profesor__nombre">Alejandro Campoy</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+            <div class="profesor__capa">
+              <p class="profesor__capa-nombre">Alejandro Campoy</p>
+              <p class="profesor__capa-texto">PENDIENTE · texto de la capa (nuevo Figma)</p>
+            </div>
+          </li>
+          <li class="profesor" tabindex="0">
+            <picture>
+              <source type="image/avif" srcset="img/prof-espadas.avif">
+              <img src="img/prof-espadas.jpg" width="820" height="1066" alt="" loading="lazy">
+            </picture>
+            <p class="profesor__datos" data-lineas-izq><span class="profesor__nombre">Luis Espadas</span> <span class="profesor__cargo">Executive Director. Head of Retail</span></p>
+            <div class="profesor__capa">
+              <p class="profesor__capa-nombre">Luis Espadas</p>
+              <p class="profesor__capa-texto">PENDIENTE · texto de la capa (nuevo Figma)</p>
+            </div>
           </li>
         </ul>
       </div>
     </section>
-
-    <!-- ¿DÓNDE ESTAREMOS? -->
-    <section class="donde" aria-labelledby="donde-titulo">
-      <div class="contenedor">
-        <h2 class="titulo" id="donde-titulo">¿Dónde estaremos?</h2>
-        <div class="video-hueco donde__video pendiente"><span>PENDIENTE · vídeo</span></div>
-      </div>
-    </section>
   </main>
 
-  <footer class="pie">
-    <picture>
-      <source type="image/avif" srcset="img/pie-ciudad.avif">
-      <img class="pie__fondo" src="img/pie-ciudad.jpg" width="2888" height="1624" alt="" loading="lazy">
-    </picture>
-    <div class="contenedor pie__contenido">
-      <div class="pie__marcas">
-        <a class="pie__savills" href="https://www.savills.es" target="_blank" rel="noopener noreferrer" aria-label="Savills">
-          <img src="icons/logo-savills.svg" width="82.3" height="82.3" alt="Savills">
-        </a>
-        <img class="pie__ibm" src="img/powered-by-ibm.png" width="226" height="56" alt="Powered by IBM" loading="lazy">
+  <!-- E24: el pie sube por encima de «¿Dónde estaremos?», que queda fija y se oscurece -->
+  <div class="apilado" data-stack data-shade="0.5">
+    <!-- ¿DÓNDE ESTAREMOS? Mapa sin calles ni etiquetas; los lugares están en js/main.js -->
+    <section class="donde" id="donde" aria-labelledby="donde-titulo">
+      <div class="contenedor">
+        <h2 class="titulo" id="donde-titulo" data-reveal="lines">¿Dónde estaremos?</h2>
+        <div class="donde__mapa" data-mapa role="region" aria-label="Mapa de ubicaciones del Bootcamp"></div>
       </div>
-      <p class="pie__visita">Visita <a href="https://www.savills.es" target="_blank" rel="noopener noreferrer">savills.es</a></p>
-      <p class="pie__legal">Savills es el nombre comercial de Savills plc. Savills se compromete a garantizar su privacidad. Esta política de privacidad explica cómo utilizamos la información que recopilamos sobre usted, cómo puede solicitar la restricción del uso de dicha información y los procedimientos que utilizamos para proteger su privacidad.<br><a class="pie__leer" href="https://www.savills.es/footer/proteccion-de-datos-y-cookies.aspx" target="_blank" rel="noopener noreferrer">Leer más</a></p>
-      <p class="pie__enlaces"><a href="https://www.savills.es/footer/terminos-y-condiciones.aspx" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a><span aria-hidden="true">  |  </span><a href="https://www.savills.es/footer/proteccion-de-datos-y-cookies.aspx" target="_blank" rel="noopener noreferrer">Protección de Datos y Cookies</a></p>
-    </div>
-    <img class="pie__marca" src="icons/marca-bootcamp.svg" width="1460.27" height="251.328" alt="" loading="lazy">
-  </footer>
+    </section>
+
+    <footer class="pie">
+      <div class="pie__marco" data-image-move="20">
+        <picture>
+          <source type="image/avif" srcset="img/pie-ciudad.avif">
+          <img src="img/pie-ciudad.jpg" width="2888" height="1624" alt="" loading="lazy">
+        </picture>
+      </div>
+      <div class="contenedor pie__contenido">
+        <div class="pie__marcas">
+          <a class="pie__savills" href="https://www.savills.es" target="_blank" rel="noopener noreferrer" aria-label="Savills">
+            <img src="icons/logo-savills.svg" width="82.3" height="82.3" alt="Savills">
+          </a>
+          <img class="pie__ibm" src="img/powered-by-ibm.png" width="226" height="56" alt="Powered by IBM" loading="lazy">
+        </div>
+        <p class="pie__visita" data-lineas-izq>Visita <a href="https://www.savills.es" target="_blank" rel="noopener noreferrer">savills.es</a></p>
+        <p class="pie__legal" data-lineas-izq>Savills es el nombre comercial de Savills plc. Savills se compromete a garantizar su privacidad. Esta política de privacidad explica cómo utilizamos la información que recopilamos sobre usted, cómo puede solicitar la restricción del uso de dicha información y los procedimientos que utilizamos para proteger su privacidad.<br><a class="pie__leer" href="https://www.savills.es/footer/proteccion-de-datos-y-cookies.aspx" target="_blank" rel="noopener noreferrer">Leer más</a></p>
+        <p class="pie__enlaces" data-lineas-izq><a href="https://www.savills.es/footer/terminos-y-condiciones.aspx" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a><span aria-hidden="true">  |  </span><a href="https://www.savills.es/footer/proteccion-de-datos-y-cookies.aspx" target="_blank" rel="noopener noreferrer">Protección de Datos y Cookies</a></p>
+      </div>
+      <!-- Palabra «bootcamp»: cada letra sube al aparecer (E14) -->
+      <svg class="pie__marca" viewBox="0 0 1460.27 251.328" fill="none" aria-hidden="true" focusable="false">
+        <g data-reveal="children" data-distance="120" data-stagger="0.07" data-duration="1.4" data-start="top bottom">
+          <path d="M42.9295 186.499V206.333H0V0H42.9295V76.5429C53.4292 62.4324 67.7834 51.9161 89.9791 51.9161C125.2 51.9161 158.826 79.6047 158.826 130.19V130.722C158.826 181.307 125.864 208.996 89.9791 208.996C67.1188 208.996 53.0305 198.612 42.9295 186.365V186.499ZM115.896 130.855V130.323C115.896 105.163 99.0169 88.5236 78.9477 88.5236C58.8785 88.5236 42.2649 105.163 42.2649 130.323V130.855C42.2649 156.014 58.8785 172.654 78.9477 172.654C99.0169 172.654 115.896 156.281 115.896 130.855Z" fill="white"/>
+          <path d="M177.433 131.384V130.852C177.433 87.3221 212.388 52.0458 259.571 52.0458C306.753 52.0458 341.044 86.7896 341.044 130.319V130.852C341.044 174.381 306.089 209.658 258.906 209.658C212.122 209.658 177.433 174.914 177.433 131.384ZM298.779 131.384V130.852C298.779 108.488 282.697 89.0526 259.039 89.0526C235.381 89.0526 219.831 107.955 219.831 130.319V130.852C219.831 153.216 235.913 172.651 259.571 172.651C284.159 172.651 298.779 153.748 298.779 131.384Z" fill="white"/>
+          <path d="M359.119 131.384V130.852C359.119 87.3221 394.074 52.0458 441.256 52.0458C488.04 52.0458 522.729 86.7896 522.729 130.319V130.852C522.729 174.381 487.774 209.658 440.592 209.658C393.409 209.658 359.119 174.914 359.119 131.384ZM480.331 131.384V130.852C480.331 108.488 464.25 89.0526 440.592 89.0526C416.934 89.0526 401.384 107.955 401.384 130.319V130.852C401.384 153.216 417.466 172.651 441.123 172.651C464.781 172.651 480.331 153.748 480.331 131.384Z" fill="white"/>
+          <path d="M555.159 163.339V91.5879H537.084V54.8472H555.159V16.1099H598.089V54.8472H633.575V91.5879H598.089V156.283C598.089 166.134 602.342 170.926 611.911 170.926C619.753 170.926 626.797 168.93 633.044 165.602V200.079C624.006 205.404 613.639 208.865 599.152 208.865C572.969 208.865 555.159 198.482 555.159 163.339Z" fill="white"/>
+          <path d="M647.929 131.384V130.852C647.929 87.5883 680.891 52.0458 727.143 52.0458C755.585 52.0458 773.395 61.6303 787.483 77.4713L761.3 105.692C751.731 95.5754 742.162 89.0526 726.877 89.0526C705.479 89.0526 690.194 107.955 690.194 130.319V130.852C690.194 154.014 705.213 172.651 728.605 172.651C742.959 172.651 752.794 166.394 763.294 156.544L788.414 181.969C773.794 198.076 756.781 209.658 726.611 209.658C681.156 209.658 647.929 174.648 647.929 131.384Z" fill="white"/>
+          <path d="M801.705 162.805V162.273C801.705 129.259 826.824 113.951 862.577 113.951C877.861 113.951 888.76 116.48 899.525 120.207V117.678C899.525 99.8402 888.494 89.9895 867.096 89.9895C850.748 89.9895 839.185 93.0512 825.362 98.2428L814.597 65.4957C831.21 58.1742 847.558 53.382 873.209 53.382C896.601 53.382 913.614 59.6385 924.246 70.288C935.544 81.603 940.594 98.2428 940.594 118.61V206.468H899.127V190.094C888.627 201.676 874.273 209.263 853.406 209.263C824.964 209.263 801.439 192.89 801.439 162.938L801.705 162.805ZM900.057 152.821V145.234C892.747 141.906 883.178 139.643 872.678 139.643C854.336 139.643 843.039 146.964 843.039 160.542V161.075C843.039 172.656 852.609 179.445 866.431 179.445C886.5 179.445 900.057 168.396 900.057 152.954V152.821Z" fill="white"/>
+          <path d="M972.093 54.8459H1015.02V76.278C1024.86 63.6318 1037.88 51.9174 1059.55 51.9174C1079.35 51.9174 1094.24 60.7031 1102.21 75.8786C1115.5 60.3038 1131.32 51.9174 1151.92 51.9174C1183.82 51.9174 1202.96 71.0864 1202.96 107.561V206.201H1160.03V121.671C1160.03 101.304 1150.99 90.921 1134.91 90.921C1118.82 90.921 1108.99 101.437 1108.99 121.671V206.201H1066.06V121.671C1066.06 101.304 1057.02 90.921 1040.94 90.921C1024.86 90.921 1015.02 101.437 1015.02 121.671V206.201H972.093V54.7128V54.8459Z" fill="white"/>
+          <path d="M1234.32 54.8459H1277.25V76.5442C1287.75 62.4337 1302.11 51.9174 1324.3 51.9174C1359.52 51.9174 1393.15 79.6059 1393.15 130.191V130.723C1393.15 181.308 1360.19 208.997 1324.3 208.997C1301.44 208.997 1287.35 198.614 1277.25 186.367V251.328H1234.32V54.7128V54.8459ZM1350.35 130.856V130.324C1350.35 105.165 1333.47 88.5249 1313.4 88.5249C1293.33 88.5249 1276.72 105.165 1276.72 130.324V130.856C1276.72 156.016 1293.33 172.656 1313.4 172.656C1333.47 172.656 1350.35 156.282 1350.35 130.856Z" fill="white"/>
+          <path d="M1414.55 161.07H1460.27V206.33H1414.55V161.07Z" fill="#FFDE00"/>
+        </g>
+      </svg>
+    </footer>
+  </div>
 
   <!-- ScrollKit: librerías al final, en este orden -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
@@ -286,6 +428,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
   <script src="scroll-kit/js/scroll-kit.js"></script>
-  <script src="js/main.js?v=202612041500"></script>
+  <script src="js/main.js?v=202612051330"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@
   --hueco: #d9d9d9;
 
   --sans: 'Montserrat', Arial, sans-serif;
+  --curva: cubic-bezier(0.7, 0, 0.3, 1);
 
   --pad: 20px;
   --s: 0.7px;
@@ -63,6 +64,32 @@ strong.sb { font-weight: 600; }
   font-weight: 600;
   letter-spacing: 0.08em;
   color: rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Animaciones de texto ----------
+   Párrafos que entran línea a línea de izquierda a derecha (js/main.js):
+   ocultos hasta que se prepara la animación, como los [data-reveal] del kit */
+.sk-js [data-lineas-izq] { visibility: hidden; }
+
+/* SplitText envuelve cada línea en una máscara del alto de la línea, que corta
+   los trazos que bajan (g, p, y, j) con interlineados ajustados. Se amplía la
+   máscara por abajo y se compensa con margen negativo para no mover el texto. */
+[data-reveal="lines"] > div,
+[data-lineas-izq] > div {
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
+}
+
+/* ---------- E07: barra de progreso de la página ---------- */
+.progreso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  width: 100%;
+  height: 2px;
+  background: var(--amarillo);
+  pointer-events: none;
 }
 
 /* ---------- Tipografía común ---------- */
@@ -151,10 +178,13 @@ strong.sb { font-weight: 600; }
 /* ---------- Introducción ---------- */
 .intro { padding-top: 72px; }
 .intro__texto { margin-top: 24px; }
-.video-hueco {
-  aspect-ratio: 1270 / 695.666;
-  margin-top: 48px;
-}
+
+/* ---------- Vídeo (E19) ----------
+   En móvil, caja con la proporción de Figma (E19 desactivado). Desde 768 px
+   la sección ocupa la pantalla y el marco se recorta (js/main.js) hasta el
+   tamaño del diseño; al hacer scroll se abre a pantalla completa. */
+.video-sec { padding: 48px var(--pad) 0; }
+.video-sec__marco { aspect-ratio: 1270 / 695.666; }
 
 /* ---------- Carruseles con arrastre (js/main.js) ---------- */
 .carrusel {
@@ -179,9 +209,10 @@ strong.sb { font-weight: 600; }
 /* ---------- ¿Por qué hay que estar? ---------- */
 .porque { padding-top: 72px; padding-bottom: 72px; }
 .porque__lista { margin-top: 32px; }
+.porque__lista > li { flex-basis: 68%; }
 .porque__tarjeta {
   position: relative;
-  aspect-ratio: 410 / 524.733;
+  aspect-ratio: 340 / 524.733;
   border-radius: 17px;
   overflow: hidden;
   color: #fff;
@@ -203,10 +234,10 @@ strong.sb { font-weight: 600; }
 .porque__texto {
   position: absolute;
   z-index: 1;
-  left: 6%;
-  right: 6%;
+  left: 7%;
+  right: 7%;
   bottom: 5%;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 500;
   line-height: 1.04;
 }
@@ -257,24 +288,24 @@ strong.sb { font-weight: 600; }
 .icono-jovenes { width: 54.33%; }
 .icono-vision-global { width: 60.8%; }
 .dirigido__tarjeta p {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 500;
   line-height: 1.04;
 }
 
-/* ---------- Duración y horarios ---------- */
+/* ---------- Duración y horarios ----------
+   Ocupa la pantalla; la imagen se desplaza dentro de su marco (E16).
+   El marco es absoluto con inset 0: alto explícito, como pide E16 en Safari. */
 .duracion {
   position: relative;
   display: flex;
-  min-height: 640px;
+  min-height: 100vh;
+  min-height: 100svh;
   color: var(--navy);
 }
-.duracion__fondo {
+.duracion__marco {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 .duracion::after {
   content: "";
@@ -341,7 +372,7 @@ strong.sb { font-weight: 600; }
 }
 .modulo__dia { font-size: 72px; font-weight: 700; }
 .modulo__dia--junto { letter-spacing: -0.02em; }
-.modulo__mes { margin-top: -0.18em; font-size: 30px; font-weight: 500; }
+.modulo__mes { margin-top: -0.25em; font-size: 30px; font-weight: 500; }
 .modulo__sesiones {
   font-size: 14px;
   line-height: 1.04;
@@ -385,12 +416,15 @@ strong.sb { font-weight: 600; }
   will-change: transform;
 }
 
-/* ---------- Profesorado ---------- */
-.profesorado { padding-top: 80px; }
+/* ---------- Profesorado ----------
+   4 columnas en escritorio. Al pasar el ratón (o al enfocar la tarjeta con
+   teclado o con el dedo) sube una capa azul desde abajo. PENDIENTE: color,
+   medidas y textos de la capa según el nuevo Figma. */
+.profesorado { padding-top: 80px; padding-bottom: 80px; }
 .profesorado__texto { margin-top: 24px; line-height: 1.1; }
 .profesorado__lista {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   margin-top: 40px;
 }
@@ -400,6 +434,7 @@ strong.sb { font-weight: 600; }
   border-radius: 8px;
   overflow: hidden;
   color: #fff;
+  outline-offset: 3px;
 }
 .profesor img { width: 100%; height: 100%; object-fit: cover; }
 .profesor::after {
@@ -411,37 +446,163 @@ strong.sb { font-weight: 600; }
 .profesor__datos {
   position: absolute;
   z-index: 1;
-  left: 6.4%;
-  right: 6.4%;
-  bottom: 5.9%;
+  left: 8%;
+  right: 8%;
+  bottom: 6%;
   line-height: 1.33;
   letter-spacing: -0.6px;
 }
-.profesor__nombre { display: block; font-size: 20px; font-weight: 600; }
-.profesor__cargo { display: block; font-size: 16px; font-weight: 400; }
+.profesor__nombre { display: block; font-size: 14px; font-weight: 600; }
+.profesor__cargo { display: block; font-size: 11px; font-weight: 400; }
+.profesor__capa {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 8%;
+  background: rgba(22, 29, 53, 0.92);
+  transform: translateY(101%);
+  transition: transform 0.7s var(--curva);
+}
+.profesor:hover .profesor__capa,
+.profesor:focus-within .profesor__capa { transform: none; }
+.profesor__capa-nombre { font-size: 14px; font-weight: 600; line-height: 1.2; }
+.profesor__capa-texto { font-size: 12px; line-height: 1.3; opacity: 0.85; }
 
-/* ---------- ¿Dónde estaremos? ---------- */
-.donde { padding-top: 80px; padding-bottom: 64px; }
-.donde__video { margin-top: 32px; }
+/* ---------- ¿Dónde estaremos? (mapa) ---------- */
+.donde {
+  padding-top: 80px;
+  padding-bottom: 64px;
+  background: #fff; /* E24: cada capa necesita fondo opaco */
+}
+.donde__mapa {
+  position: relative;
+  aspect-ratio: 1270 / 695.666;
+  margin-top: 32px;
+  overflow: hidden;
+  background: #eceff3;
+  font-family: var(--sans);
+}
+/* Si el mapa no carga, queda el hueco gris con un aviso */
+.donde__mapa.is-sin-mapa::after {
+  content: "Mapa no disponible";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(22, 29, 53, 0.5);
+  font-size: 13px;
+}
+.donde__mapa .maplibregl-ctrl-group {
+  border-radius: 0;
+  background: var(--navy);
+  box-shadow: none;
+}
+.donde__mapa .maplibregl-ctrl-group button { width: 36px; height: 36px; }
+.donde__mapa .maplibregl-ctrl-group button + button { border-top: 1px solid rgba(255, 255, 255, 0.15); }
+.donde__mapa .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
+.donde__mapa .maplibregl-ctrl-group button:not(:disabled):hover { background: #2a3352; }
+.donde__mapa .maplibregl-ctrl-attrib { font-size: 10px; }
+.donde__mapa .maplibregl-cooperative-gesture-screen { font-family: var(--sans); font-size: 15px; }
 
-/* ---------- Pie ---------- */
+/* Marcador propio: cuadrado azul con el símbolo de Bootcamp y un pico abajo.
+   MapLibre mueve el botón con transform: no ponerle transform en el CSS */
+.marcador {
+  width: 44px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.marcador::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 6px;
+  border-radius: 4px;
+  background: var(--navy);
+  box-shadow: 0 6px 18px rgba(22, 29, 53, 0.3);
+  transition: background-color 0.3s var(--curva);
+}
+.marcador::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-bottom: 0;
+  border-top-color: var(--navy);
+  transition: border-color 0.3s var(--curva);
+}
+.marcador img {
+  position: absolute;
+  left: 13px;
+  top: 10px;
+  width: 18px;
+  height: auto;
+  transition: filter 0.3s var(--curva);
+}
+.marcador:hover::before,
+.marcador:focus-visible::before,
+.marcador.is-activo::before { background: var(--amarillo); }
+.marcador:hover::after,
+.marcador:focus-visible::after,
+.marcador.is-activo::after { border-top-color: var(--amarillo); }
+.marcador:hover img,
+.marcador:focus-visible img,
+.marcador.is-activo img { filter: brightness(0) saturate(100%); }
+
+/* Ficha que se abre al pulsar un marcador */
+.donde__mapa .maplibregl-popup-content {
+  width: 260px;
+  padding: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(22, 29, 53, 0.25);
+  font-family: var(--sans);
+}
+.donde__mapa .maplibregl-popup-close-button {
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(22, 29, 53, 0.75);
+  color: #fff;
+  font: 400 18px/28px var(--sans);
+}
+.donde__mapa .maplibregl-popup-close-button:hover { background: var(--navy); }
+.ficha__imagen { aspect-ratio: 16 / 10; background: var(--hueco); }
+.ficha__imagen img { width: 100%; height: 100%; object-fit: cover; }
+.ficha__imagen.pendiente > span { font-size: 10px; }
+.ficha__cuerpo { padding: 16px 18px 18px; color: var(--navy); }
+.ficha__titulo { font-size: 17px; font-weight: 700; line-height: 1.15; }
+.ficha__texto { margin-top: 6px; font-size: 13px; line-height: 1.35; }
+
+/* ---------- Pie ----------
+   Ocupa la pantalla y sube sobre la sección anterior (E24). La foto se
+   desplaza dentro de su marco (E16) y la palabra «bootcamp» entra letra a
+   letra (E14) */
 .pie {
   position: relative;
   overflow: hidden;
-  min-height: 560px;
+  min-height: 100vh;
+  min-height: 100svh;
   padding-top: 32px;
   background: var(--navy);
   color: #fff;
 }
-.pie__fondo {
+.pie__marco {
   position: absolute;
   left: 0;
   right: 0;
   top: 24px;
   bottom: 0;
-  width: 100%;
-  height: calc(100% - 24px);
-  object-fit: cover;
 }
 .pie::before {
   content: "";
@@ -452,6 +613,7 @@ strong.sb { font-weight: 600; }
   top: 0;
   height: 70%;
   background: linear-gradient(to bottom, var(--navy) 20%, rgba(22, 29, 53, 0) 65%);
+  pointer-events: none;
 }
 .pie__contenido { position: relative; z-index: 2; }
 .pie__marcas { display: flex; align-items: flex-start; gap: 24px; }
@@ -485,9 +647,10 @@ strong.sb { font-weight: 600; }
   position: absolute;
   z-index: 2;
   left: 50%;
-  bottom: -5.8%;
+  bottom: -3.4vw;
   width: 101.4%;
-  max-width: none;
+  height: auto;
+  overflow: visible;
   transform: translateX(-50%);
 }
 
@@ -495,7 +658,15 @@ strong.sb { font-weight: 600; }
   .cabecera__sede[href]:hover,
   .pie__legal a:hover,
   .pie__enlaces a:hover { opacity: 0.75; }
-  .pie__visita a:hover { text-decoration: underline; }
+  .pie__visita a:hover,
+  .duracion__enlace:hover { text-decoration: underline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profesor__capa,
+  .marcador::before,
+  .marcador::after,
+  .marcador img { transition: none; }
 }
 
 /* =========================================================
@@ -507,11 +678,29 @@ strong.sb { font-weight: 600; }
   .hero__titulo { font-size: 56px; }
   .hero__texto { max-width: 680px; font-size: 18px; }
   .carrusel > li { flex-basis: 44%; }
+  .porque__lista > li { flex-basis: 36%; }
   .dirigido__rejilla { grid-template-columns: 1fr 1fr; }
   .profesorado__lista { grid-template-columns: repeat(3, 1fr); }
   .profesor__nombre { font-size: 16px; }
   .profesor__cargo { font-size: 13px; }
   .duracion__datos { grid-template-columns: repeat(3, 1fr); }
+
+  /* E19: sección a pantalla completa. Sube lo que sobra por arriba para que,
+     al empezar, el hueco hasta el texto sea el del diseño */
+  .video-sec {
+    --vid-h: calc((100% - 2 * var(--pad)) * 695.666 / 1270);
+    --vid-recorte: max(0px, (100vh - var(--vid-h)) / 2);
+    position: relative;
+    height: 100vh;
+    padding: 0;
+    margin-top: calc(var(--gap-arriba, 48px) - var(--vid-recorte));
+  }
+  .video-sec__marco {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    clip-path: inset(var(--recorte-y, 0%) var(--recorte-x, 0%));
+  }
 }
 
 /* =========================================================
@@ -561,27 +750,25 @@ strong.sb { font-weight: 600; }
   .intro { padding-top: calc(142.97 * var(--s)); }
   .intro__titulo { max-width: calc(1264.16 * var(--s)); }
   .intro__texto { margin-top: calc(31.86 * var(--s)); }
-  .video-hueco { margin-top: calc(115.67 * var(--s)); }
+  .video-sec { --gap-arriba: calc(115.67 * var(--s)); }
 
-  /* Carruseles: tarjetas de 410 px que se salen por la derecha */
+  /* Carruseles: tarjetas que se salen por la derecha */
   .carrusel { padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
 
-  /* ¿Por qué hay que estar? */
+  /* ¿Por qué hay que estar? Tarjetas más estrechas que en Figma (340 px en
+     lugar de 410) y texto algo menor (19 px en lugar de 22), pedido expresamente */
   .porque { padding-top: calc(142.96 * var(--s)); padding-bottom: calc(137.94 * var(--s)); }
   .porque__lista { gap: calc(22.14 * var(--s)); margin-top: calc(69.83 * var(--s)); }
-  .porque__lista > li { flex: 0 0 calc(410 * var(--s)); }
+  .porque__lista > li { flex: 0 0 calc(340 * var(--s)); }
   .porque__texto {
     left: calc(24.75 * var(--s));
-    right: auto;
+    right: calc(24.75 * var(--s));
     bottom: calc(26.09 * var(--s));
-    width: calc(333.94 * var(--s));
-    font-size: calc(22 * var(--s));
+    font-size: calc(19 * var(--s));
   }
-  .porque__texto--365 { width: calc(365.31 * var(--s)); }
-  .porque__texto--373 { width: calc(372.77 * var(--s)); }
   .porque__pie { max-width: calc(844.28 * var(--s)); margin-top: calc(61.71 * var(--s)); }
 
-  /* ¿A quién va dirigido? */
+  /* ¿A quién va dirigido? Texto de las tarjetas a 19 px (en Figma, 22) */
   .dirigido { padding-top: calc(103.37 * var(--s)); padding-bottom: calc(151.39 * var(--s)); }
   .dirigido__texto { max-width: calc(842.14 * var(--s)); margin-top: calc(30.76 * var(--s)); }
   .dirigido__rejilla {
@@ -596,10 +783,9 @@ strong.sb { font-weight: 600; }
     margin-left: calc(1.7 * var(--s));
     border-radius: calc(3 * var(--s));
   }
-  .dirigido__tarjeta p { max-width: calc(367.82 * var(--s)); font-size: calc(22 * var(--s)); }
+  .dirigido__tarjeta p { max-width: calc(367.82 * var(--s)); font-size: calc(19 * var(--s)); }
 
-  /* Duración y horarios: 1440 × 1082,65 */
-  .duracion { min-height: calc(1082.65 * var(--s)); }
+  /* Duración y horarios: a pantalla completa (pedido expresamente) */
   .duracion__contenido { padding-top: calc(99.84 * var(--s)); padding-bottom: calc(55.11 * var(--s)); }
   .duracion__sub { margin-top: calc(26.12 * var(--s)); font-size: calc(22 * var(--s)); }
   /* Cinco datos repartidos de 87 a 1355 px con 106 px entre ellos y una
@@ -608,7 +794,7 @@ strong.sb { font-weight: 600; }
     display: flex;
     justify-content: space-between;
     gap: 0;
-    padding: 0 0 0 calc(2 * var(--s));
+    padding: calc(48 * var(--s)) 0 0 calc(2 * var(--s));
   }
   .duracion__dato {
     position: relative;
@@ -642,21 +828,28 @@ strong.sb { font-weight: 600; }
   .barra::before { top: calc(1.5 * var(--s)); height: calc(3 * var(--s)); }
   .barra__pulgar { width: calc(195 * var(--s)); height: calc(6 * var(--s)); }
 
-  /* Profesorado */
-  .profesorado { padding-top: calc(152.8 * var(--s)); }
+  /* Profesorado: 4 columnas (nuevo Figma, pendiente de revisar medidas) */
+  .profesorado { padding-top: calc(152.8 * var(--s)); padding-bottom: 0; }
   .profesorado__texto { margin-top: calc(27.82 * var(--s)); }
-  .profesorado__lista { gap: calc(20 * var(--s)); margin-top: calc(71.76 * var(--s)); }
-  .profesor__datos { left: calc(26.24 * var(--s)); right: auto; bottom: calc(31.44 * var(--s)); }
+  .profesorado__lista {
+    grid-template-columns: repeat(4, 1fr);
+    gap: calc(20 * var(--s));
+    margin-top: calc(71.76 * var(--s));
+  }
+  .profesor__datos { left: calc(24 * var(--s)); right: calc(24 * var(--s)); bottom: calc(26 * var(--s)); }
   .profesor__nombre { font-size: calc(20 * var(--s)); }
   .profesor__cargo { font-size: calc(16 * var(--s)); }
+  .profesor__capa { gap: calc(12 * var(--s)); padding: calc(24 * var(--s)) calc(24 * var(--s)) calc(26 * var(--s)); }
+  .profesor__capa-nombre { font-size: calc(20 * var(--s)); }
+  .profesor__capa-texto { font-size: calc(15 * var(--s)); }
 
   /* ¿Dónde estaremos? */
   .donde { padding-top: calc(152.8 * var(--s)); padding-bottom: calc(122.62 * var(--s)); }
-  .donde__video { margin-top: calc(44.33 * var(--s)); }
+  .donde__mapa { margin-top: calc(44.33 * var(--s)); }
 
-  /* Pie: 1440 × 849,72 */
-  .pie { min-height: 0; height: calc(849.72 * var(--s)); padding-top: calc(44.49 * var(--s)); }
-  .pie__fondo { top: calc(41.11 * var(--s)); height: calc(812.26 * var(--s)); }
+  /* Pie: pantalla completa (pedido expresamente; en Figma, 849,72 px) */
+  .pie { padding-top: calc(44.49 * var(--s)); }
+  .pie__marco { top: calc(41.11 * var(--s)); }
   .pie::before { height: calc(558.32 * var(--s)); }
   .pie__marcas { gap: calc(37.49 * var(--s)); }
   .pie__savills { width: calc(82.3 * var(--s)); }
@@ -676,9 +869,9 @@ strong.sb { font-weight: 600; }
     padding-top: calc(12.82 * var(--s));
     font-size: max(10px, calc(10 * var(--s)));
   }
+  /* La palabra asoma por abajo como en Figma: se corta 49,36 px */
   .pie__marca {
-    top: calc(647.75 * var(--s));
-    bottom: auto;
+    bottom: calc(-49.36 * var(--s));
     width: calc(1460.27 * var(--s));
   }
 }
