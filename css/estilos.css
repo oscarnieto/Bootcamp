@@ -19,6 +19,9 @@
 
   --pad: 20px;
   --s: 0.7px;
+  /* Todos los textos al 95 % del tamaño de Figma (pedido expresamente).
+     Cada font-size se multiplica por --t */
+  --t: 0.95;
 }
 
 /* ---------- Base ---------- */
@@ -60,7 +63,7 @@ strong.sb { font-weight: 600; }
   background: var(--hueco);
 }
 .pendiente > span {
-  font-size: 12px;
+  font-size: calc(12px * var(--t));
   font-weight: 600;
   letter-spacing: 0.08em;
   color: rgba(0, 0, 0, 0.45);
@@ -94,12 +97,12 @@ strong.sb { font-weight: 600; }
 
 /* ---------- Tipografía común ---------- */
 .titulo {
-  font-size: 30px;
+  font-size: calc(30px * var(--t));
   font-weight: 700;
   line-height: 1.04;
 }
 .texto {
-  font-size: 16px;
+  font-size: calc(16px * var(--t));
   font-weight: 400;
   line-height: 1.04;
 }
@@ -125,7 +128,7 @@ strong.sb { font-weight: 600; }
   display: flex;
   gap: 22px;
   padding-top: 8px;
-  font-size: 14px;
+  font-size: calc(14px * var(--t));
   line-height: 1.01;
 }
 .cabecera__sede { font-weight: 400; }
@@ -151,14 +154,14 @@ strong.sb { font-weight: 600; }
   padding-bottom: 56px;
 }
 .hero__titulo {
-  font-size: 40px;
+  font-size: calc(40px * var(--t));
   font-weight: 700;
   line-height: 1.01;
 }
 .hero__titulo .punto { color: var(--amarillo); }
 .hero__texto {
   margin-top: 16px;
-  font-size: 16px;
+  font-size: calc(16px * var(--t));
   font-weight: 500;
   line-height: 1.08;
 }
@@ -169,7 +172,7 @@ strong.sb { font-weight: 600; }
   padding: 5.3px 12.8px 0;
   background: var(--amarillo);
   color: var(--navy);
-  font-size: 16px;
+  font-size: calc(16px * var(--t));
   font-weight: 600;
   line-height: 1.01;
   white-space: nowrap;
@@ -237,7 +240,7 @@ strong.sb { font-weight: 600; }
   left: 7%;
   right: 7%;
   bottom: 5%;
-  font-size: 15px;
+  font-size: calc(15px * var(--t));
   font-weight: 500;
   line-height: 1.04;
 }
@@ -288,7 +291,7 @@ strong.sb { font-weight: 600; }
 .icono-jovenes { width: 54.33%; }
 .icono-vision-global { width: 60.8%; }
 .dirigido__tarjeta p {
-  font-size: 15px;
+  font-size: calc(15px * var(--t));
   font-weight: 500;
   line-height: 1.04;
 }
@@ -324,7 +327,7 @@ strong.sb { font-weight: 600; }
 }
 .duracion__sub {
   margin-top: 16px;
-  font-size: 18px;
+  font-size: calc(18px * var(--t));
   font-weight: 500;
   line-height: 1.04;
 }
@@ -337,13 +340,13 @@ strong.sb { font-weight: 600; }
   color: #fff;
 }
 .duracion__dato dt {
-  font-size: 18px;
+  font-size: calc(18px * var(--t));
   font-weight: 700;
   line-height: 1.04;
 }
 .duracion__dato dd {
   margin-top: 8px;
-  font-size: 15px;
+  font-size: calc(15px * var(--t));
   font-weight: 500;
   line-height: 1.04;
 }
@@ -370,11 +373,11 @@ strong.sb { font-weight: 600; }
   color: var(--navy);
   line-height: 1.04;
 }
-.modulo__dia { font-size: 72px; font-weight: 700; }
+.modulo__dia { font-size: calc(72px * var(--t)); font-weight: 700; }
 .modulo__dia--junto { letter-spacing: -0.02em; }
-.modulo__mes { margin-top: -0.25em; font-size: 30px; font-weight: 500; }
+.modulo__mes { margin-top: -0.25em; font-size: calc(30px * var(--t)); font-weight: 500; }
 .modulo__sesiones {
-  font-size: 14px;
+  font-size: calc(14px * var(--t));
   line-height: 1.04;
 }
 .modulo__sesiones li { padding-bottom: 9.5px; }
@@ -453,8 +456,8 @@ strong.sb { font-weight: 600; }
   line-height: 1.33;
   letter-spacing: -0.6px;
 }
-.profesor__nombre { display: block; font-size: 14px; font-weight: 600; }
-.profesor__cargo { display: block; font-size: 11px; font-weight: 400; }
+.profesor__nombre { display: block; font-size: calc(14px * var(--t)); font-weight: 600; }
+.profesor__cargo { display: block; font-size: calc(11px * var(--t)); font-weight: 400; }
 .profesor__capa {
   position: absolute;
   inset: 0;
@@ -472,14 +475,14 @@ strong.sb { font-weight: 600; }
 /* Comillas amarillas arriba y la cita en Playfair Display abajo */
 .profesor__comillas {
   color: var(--amarillo);
-  font-size: 40px;
+  font-size: calc(40px * var(--t));
   font-weight: 700;
   line-height: 1.03;
   letter-spacing: -0.03em;
 }
 .profesor__cita {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 15px;
+  font-size: calc(15px * var(--t));
   font-weight: 400;
   line-height: 1.03;
 }
@@ -506,7 +509,7 @@ strong.sb { font-weight: 600; }
   display: grid;
   place-items: center;
   color: rgba(22, 29, 53, 0.5);
-  font-size: 13px;
+  font-size: calc(13px * var(--t));
 }
 .donde__mapa .maplibregl-ctrl-group {
   border-radius: 0;
@@ -517,8 +520,8 @@ strong.sb { font-weight: 600; }
 .donde__mapa .maplibregl-ctrl-group button + button { border-top: 1px solid rgba(255, 255, 255, 0.15); }
 .donde__mapa .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
 .donde__mapa .maplibregl-ctrl-group button:not(:disabled):hover { background: #2a3352; }
-.donde__mapa .maplibregl-ctrl-attrib { font-size: 10px; }
-.donde__mapa .maplibregl-cooperative-gesture-screen { font-family: var(--sans); font-size: 15px; }
+.donde__mapa .maplibregl-ctrl-attrib { font-size: calc(10px * var(--t)); }
+.donde__mapa .maplibregl-cooperative-gesture-screen { font-family: var(--sans); font-size: calc(15px * var(--t)); }
 
 /* Marcador propio: cuadrado azul con el símbolo de Bootcamp y un pico abajo.
    MapLibre mueve el botón con transform: no ponerle transform en el CSS */
@@ -591,10 +594,10 @@ strong.sb { font-weight: 600; }
 .donde__mapa .maplibregl-popup-close-button:hover { background: var(--navy); }
 .ficha__imagen { aspect-ratio: 16 / 10; background: var(--hueco); }
 .ficha__imagen img { width: 100%; height: 100%; object-fit: cover; }
-.ficha__imagen.pendiente > span { font-size: 10px; }
+.ficha__imagen.pendiente > span { font-size: calc(10px * var(--t)); }
 .ficha__cuerpo { padding: 16px 18px 18px; color: var(--navy); }
-.ficha__titulo { font-size: 17px; font-weight: 700; line-height: 1.15; }
-.ficha__texto { margin-top: 6px; font-size: 13px; line-height: 1.35; }
+.ficha__titulo { font-size: calc(17px * var(--t)); font-weight: 700; line-height: 1.15; }
+.ficha__texto { margin-top: 6px; font-size: calc(13px * var(--t)); line-height: 1.35; }
 
 /* ---------- Pie ----------
    Ocupa la pantalla y sube sobre la sección anterior (E24). La foto se
@@ -634,7 +637,7 @@ strong.sb { font-weight: 600; }
 .pie__ibm { width: 160px; margin-top: 9px; }
 .pie__visita {
   margin-top: 24px;
-  font-size: 16px;
+  font-size: calc(16px * var(--t));
   line-height: 1.04;
 }
 .pie__visita a { font-weight: 600; color: var(--amarillo); }
@@ -642,7 +645,7 @@ strong.sb { font-weight: 600; }
   margin-top: 20px;
   padding-top: 20px;
   border-top: 0.5px solid #fff;
-  font-size: 10px;
+  font-size: calc(10px * var(--t));
   line-height: 1.04;
 }
 .pie__leer { font-weight: 700; line-height: 1.49; text-decoration: underline; }
@@ -650,7 +653,7 @@ strong.sb { font-weight: 600; }
   margin-top: 20px;
   padding-top: 12px;
   border-top: 0.5px solid #fff;
-  font-size: 10px;
+  font-size: calc(10px * var(--t));
   line-height: 1.04;
   white-space: pre-wrap;
 }
@@ -686,18 +689,18 @@ strong.sb { font-weight: 600; }
    ========================================================= */
 @media (min-width: 768px) {
   :root { --pad: 40px; }
-  .titulo { font-size: 38px; }
-  .hero__titulo { font-size: 56px; }
-  .hero__texto { max-width: 680px; font-size: 18px; }
+  .titulo { font-size: calc(38px * var(--t)); }
+  .hero__titulo { font-size: calc(56px * var(--t)); }
+  .hero__texto { max-width: 680px; font-size: calc(18px * var(--t)); }
   .carrusel > li { flex-basis: 44%; }
   .porque__lista > li { flex-basis: 36%; }
   .dirigido__rejilla { grid-template-columns: 1fr 1fr; }
   .profesorado__lista { grid-template-columns: repeat(3, 1fr); }
-  .profesor__nombre { font-size: 16px; }
-  .profesor__cargo { font-size: 13px; }
+  .profesor__nombre { font-size: calc(16px * var(--t)); }
+  .profesor__cargo { font-size: calc(13px * var(--t)); }
   .profesor__capa { padding: 12px 14px 20px 16px; }
-  .profesor__comillas { font-size: 52px; }
-  .profesor__cita { font-size: 20px; }
+  .profesor__comillas { font-size: calc(52px * var(--t)); }
+  .profesor__cita { font-size: calc(20px * var(--t)); }
   .duracion__datos { grid-template-columns: repeat(3, 1fr); }
 
   /* E19: sección a pantalla completa. Sube lo que sobra por arriba para que,
@@ -729,8 +732,8 @@ strong.sb { font-weight: 600; }
   }
   .contenedor { max-width: calc(1440 * var(--s)); }
 
-  .titulo { font-size: calc(47 * var(--s)); }
-  .texto { font-size: calc(17 * var(--s)); }
+  .titulo { font-size: calc(47 * var(--t) * var(--s)); }
+  .texto { font-size: calc(17 * var(--t) * var(--s)); }
 
   /* Cabecera: logotipo a 20,86 px; sedes a 32,66 px, alineadas a 1355 px */
   .cabecera { padding: calc(20.86 * var(--s)) var(--pad) 0; }
@@ -738,7 +741,7 @@ strong.sb { font-weight: 600; }
   .cabecera__sedes {
     gap: calc(29.45 * var(--s));
     padding-top: calc(11.8 * var(--s));
-    font-size: calc(17 * var(--s));
+    font-size: calc(17 * var(--t) * var(--s));
   }
 
   /* Portada: 1440 × 1080 en Figma; ocupa la pantalla y el bloque de texto
@@ -747,18 +750,18 @@ strong.sb { font-weight: 600; }
   .hero__contenido { padding-bottom: calc(80.12 * var(--s)); }
   .hero__titulo {
     margin-left: calc(-5 * var(--s));
-    font-size: calc(75 * var(--s));
+    font-size: calc(75 * var(--t) * var(--s));
   }
   .hero__texto {
     max-width: calc(952.15 * var(--s));
     margin-top: calc(16.62 * var(--s));
-    font-size: calc(20 * var(--s));
+    font-size: calc(20 * var(--t) * var(--s));
   }
   .boton {
     margin-top: calc(29.04 * var(--s));
     height: calc(29.05 * var(--s));
     padding: calc(5.3 * var(--s)) calc(12.81 * var(--s)) 0;
-    font-size: calc(16 * var(--s));
+    font-size: calc(16 * var(--t) * var(--s));
   }
 
   /* Introducción */
@@ -779,7 +782,7 @@ strong.sb { font-weight: 600; }
     left: calc(24.75 * var(--s));
     right: calc(24.75 * var(--s));
     bottom: calc(26.09 * var(--s));
-    font-size: calc(16 * var(--s));
+    font-size: calc(16 * var(--t) * var(--s));
   }
   .porque__pie { max-width: calc(844.28 * var(--s)); margin-top: calc(61.71 * var(--s)); }
 
@@ -798,11 +801,11 @@ strong.sb { font-weight: 600; }
     margin-left: calc(1.7 * var(--s));
     border-radius: calc(3 * var(--s));
   }
-  .dirigido__tarjeta p { max-width: calc(367.82 * var(--s)); font-size: calc(16 * var(--s)); }
+  .dirigido__tarjeta p { max-width: calc(367.82 * var(--s)); font-size: calc(16 * var(--t) * var(--s)); }
 
   /* Duración y horarios: a pantalla completa (pedido expresamente) */
   .duracion__contenido { padding-top: calc(99.84 * var(--s)); padding-bottom: calc(55.11 * var(--s)); }
-  .duracion__sub { margin-top: calc(26.12 * var(--s)); font-size: calc(22 * var(--s)); }
+  .duracion__sub { margin-top: calc(26.12 * var(--s)); font-size: calc(22 * var(--t) * var(--s)); }
   /* Cinco datos repartidos de 87 a 1355 px con 106 px entre ellos y una
      línea blanca en medio de cada hueco */
   .duracion__datos {
@@ -824,8 +827,8 @@ strong.sb { font-weight: 600; }
     width: 1px;
     background: #fff;
   }
-  .duracion__dato dt { font-size: calc(22 * var(--s)); white-space: nowrap; }
-  .duracion__dato dd { margin-top: calc(11.12 * var(--s)); font-size: calc(18 * var(--s)); white-space: nowrap; }
+  .duracion__dato dt { font-size: calc(22 * var(--t) * var(--s)); white-space: nowrap; }
+  .duracion__dato dd { margin-top: calc(11.12 * var(--s)); font-size: calc(18 * var(--t) * var(--s)); white-space: nowrap; }
 
   /* Programa formativo */
   .programa { padding-top: calc(120.69 * var(--s)); }
@@ -833,10 +836,10 @@ strong.sb { font-weight: 600; }
   .programa__lista { gap: calc(20 * var(--s)); margin-top: calc(75.06 * var(--s)); }
   .programa__lista > li { flex: 0 0 calc(410 * var(--s)); }
   .modulo { padding: calc(3 * var(--s)) calc(18 * var(--s)) calc(22.6 * var(--s)) calc(22.87 * var(--s)); }
-  .modulo__dia { font-size: calc(100 * var(--s)); }
+  .modulo__dia { font-size: calc(100 * var(--t) * var(--s)); }
   .modulo__dia--junto { letter-spacing: calc(-2 * var(--s)); }
-  .modulo__mes { margin-top: calc(-10.25 * var(--s)); font-size: calc(41 * var(--s)); }
-  .modulo__sesiones { width: calc(363 * var(--s)); font-size: calc(16 * var(--s)); }
+  .modulo__mes { margin-top: calc(-10.25 * var(--s)); font-size: calc(41 * var(--t) * var(--s)); }
+  .modulo__sesiones { width: calc(363 * var(--s)); font-size: calc(16 * var(--t) * var(--s)); }
   .modulo__sesiones li { padding-bottom: calc(9.5 * var(--s)); }
   .modulo__sesiones li + li { padding-top: calc(8.5 * var(--s)); }
   .barra { height: calc(6 * var(--s)); margin-top: calc(56.81 * var(--s)); }
@@ -853,13 +856,13 @@ strong.sb { font-weight: 600; }
     margin-top: calc(71.76 * var(--s));
   }
   .profesor__datos { left: calc(26.24 * var(--s)); right: calc(20 * var(--s)); bottom: calc(31.44 * var(--s)); }
-  .profesor__nombre { font-size: calc(20 * var(--s)); }
-  .profesor__cargo { font-size: calc(16 * var(--s)); }
+  .profesor__nombre { font-size: calc(20 * var(--t) * var(--s)); }
+  .profesor__cargo { font-size: calc(16 * var(--t) * var(--s)); }
   /* Capa: comillas a 15,69 px del borde superior y la cita a 26,84 px del
      inferior, ambas a 22,43 px del borde izquierdo */
   .profesor__capa { padding: calc(15.69 * var(--s)) calc(18.25 * var(--s)) calc(26.84 * var(--s)) calc(22.43 * var(--s)); }
-  .profesor__comillas { font-size: calc(70 * var(--s)); letter-spacing: calc(-2.1 * var(--s)); }
-  .profesor__cita { max-width: calc(268.59 * var(--s)); font-size: calc(31 * var(--s)); }
+  .profesor__comillas { font-size: calc(70 * var(--t) * var(--s)); letter-spacing: calc(-2.1 * var(--s)); }
+  .profesor__cita { max-width: calc(268.59 * var(--s)); font-size: calc(31 * var(--t) * var(--s)); }
 
   /* ¿Dónde estaremos? */
   .donde { padding-top: calc(152.8 * var(--s)); padding-bottom: calc(122.62 * var(--s)); }
@@ -875,17 +878,17 @@ strong.sb { font-weight: 600; }
   .pie__visita {
     margin-top: calc(-5.74 * var(--s));
     text-align: right;
-    font-size: calc(20 * var(--s));
+    font-size: calc(20 * var(--t) * var(--s));
   }
   .pie__legal {
     margin-top: calc(38.77 * var(--s));
     padding-top: calc(25.94 * var(--s));
-    font-size: max(10px, calc(10 * var(--s)));
+    font-size: max(calc(10px * var(--t)), calc(10 * var(--t) * var(--s)));
   }
   .pie__enlaces {
     margin-top: calc(20.17 * var(--s));
     padding-top: calc(12.82 * var(--s));
-    font-size: max(10px, calc(10 * var(--s)));
+    font-size: max(calc(10px * var(--t)), calc(10 * var(--t) * var(--s)));
   }
   /* La palabra asoma por abajo como en Figma: se corta 49,36 px */
   .pie__marca {

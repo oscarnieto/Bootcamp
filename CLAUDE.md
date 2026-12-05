@@ -13,6 +13,7 @@
 - Web estática sin compilación: páginas `.html` en la raíz, estilos en `css/estilos.css`, código en `js/main.js`, imágenes en `img/`.
 - `.nojekyll` en la raíz para que GitHub Pages sirva los archivos tal cual. No borrarlo.
 - Cabecera, menú y pie se repiten en cada página HTML: al cambiarlos, actualizar todas las páginas.
+- Todos los textos van al 95 % del tamaño de Figma (pedido expresamente): cada `font-size` se multiplica por `--t` (0.95, en `:root`). Los textos nuevos también deben usar `var(--t)`.
 
 ## Maquetación desde Figma
 
