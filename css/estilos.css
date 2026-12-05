@@ -420,7 +420,7 @@ strong.sb { font-weight: 600; }
 }
 
 /* ---------- Profesorado ----------
-   4 columnas en escritorio, tarjetas de 309,27 × 467,76: 65 px más bajas que
+   4 columnas en escritorio, tarjetas de 309,27 × 452,76: 80 px más bajas que
    en Figma (278:1331), pedido expresamente.
    Al pasar el ratón (o al enfocar la tarjeta con teclado o con el dedo)
    sube desde abajo la capa azul con la cita (animación pedida expresamente). */
@@ -434,7 +434,7 @@ strong.sb { font-weight: 600; }
 }
 .profesor {
   position: relative;
-  aspect-ratio: 309.267 / 467.764;
+  aspect-ratio: 309.267 / 452.764;
   border-radius: 8px;
   overflow: hidden;
   color: #fff;
