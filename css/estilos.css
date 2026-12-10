@@ -69,20 +69,6 @@ strong.sb { font-weight: 600; }
   color: rgba(0, 0, 0, 0.45);
 }
 
-/* ---------- Animaciones de texto ----------
-   Párrafos que entran línea a línea de izquierda a derecha (js/main.js):
-   ocultos hasta que se prepara la animación, como los [data-reveal] del kit */
-.sk-js [data-lineas-izq] { visibility: hidden; }
-
-/* SplitText envuelve cada línea en una máscara del alto de la línea, que corta
-   los trazos que bajan (g, p, y, j) con interlineados ajustados. Se amplía la
-   máscara por abajo y se compensa con margen negativo para no mover el texto. */
-[data-reveal="lines"] > div,
-[data-lineas-izq] > div {
-  padding-bottom: 0.22em;
-  margin-bottom: -0.22em;
-}
-
 /* ---------- E07: barra de progreso de la página ---------- */
 .progreso {
   position: fixed;

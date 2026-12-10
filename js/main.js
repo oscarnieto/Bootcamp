@@ -2,11 +2,6 @@
 (function () {
   'use strict';
 
-  var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fuentesListas = function () {
-    return document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  };
-
   /* ---------- E19: recorte inicial del vídeo según la pantalla ----------
      Se calcula antes de que arranque ScrollKit para que el marco empiece con
      el tamaño del diseño (ancho de contenido y proporción 1270 × 695,67). */
@@ -25,39 +20,6 @@
     // Mismo recorte en CSS mientras arranca el kit, para que no se vea entero
     marco.style.setProperty('--recorte-y', arriba.toFixed(2) + '%');
     marco.style.setProperty('--recorte-x', lados.toFixed(2) + '%');
-  }
-
-  /* ---------- Párrafos línea a línea de izquierda a derecha ----------
-     [data-lineas-izq]: cada línea, dentro de su máscara, entra deslizándose
-     desde la izquierda, una detrás de otra, al llegar al párrafo. ScrollKit
-     solo tiene la entrada de abajo arriba (E09); esto usa SplitText del kit.
-     Efecto fuera del kit, pedido expresamente para todos los párrafos. */
-  var lineasIzq = document.querySelectorAll('[data-lineas-izq]');
-  if (lineasIzq.length) {
-    document.addEventListener('DOMContentLoaded', function () {
-      fuentesListas().then(function () {
-        var gsap = window.gsap;
-        var listo = gsap && window.SplitText && window.ScrollTrigger && !menosMovimiento;
-        if (listo) gsap.registerPlugin(window.ScrollTrigger, window.SplitText);
-        lineasIzq.forEach(function (el) {
-          if (!listo) { el.style.visibility = 'visible'; return; }
-          gsap.set(el, { autoAlpha: 1 });
-          window.SplitText.create(el, {
-            type: 'lines',
-            mask: 'lines',
-            autoSplit: true,
-            onSplit: function (self) {
-              return gsap.from(self.lines, {
-                xPercent: -105, duration: 1.3, ease: 'expo.out', stagger: 0.12,
-                delay: parseFloat(el.getAttribute('data-delay')) || 0,
-                scrollTrigger: { trigger: el, start: 'top 85%', once: true }
-              });
-            }
-          });
-        });
-        if (listo) window.ScrollTrigger.refresh();
-      });
-    });
   }
 
   /* ---------- Carrusel con arrastre ----------
