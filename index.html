@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display&display=swap">
 
   <!-- CSS del proyecto (diseño) -->
-  <link rel="stylesheet" href="css/estilos.css?v=202612101200">
+  <link rel="stylesheet" href="css/estilos.css?v=202612101730">
 </head>
 <body>
 
@@ -63,7 +63,7 @@
     <!-- Vídeo: marco que se abre a pantalla completa (E19). El recorte inicial
          se calcula en js/main.js para que empiece con el tamaño de Figma -->
     <section class="video-sec">
-      <div class="video-sec__marco pendiente" data-expand="11.4% 5.9%" data-pin data-length="150%" data-mobile="off">
+      <div class="video-sec__marco pendiente" data-expand="10.7% 5.9%" data-pin data-length="150%" data-mobile="off">
         <span>PENDIENTE · vídeo</span>
       </div>
     </section>
@@ -77,44 +77,44 @@
         <li class="porque__tarjeta">
           <picture>
             <source type="image/avif" srcset="img/por-especializada.avif">
-            <img src="img/por-especializada.jpg" width="820" height="1048" alt="" loading="lazy">
+            <img src="img/por-especializada.jpg" width="610" height="1050" alt="" loading="lazy">
           </picture>
           <p class="porque__texto">Formación 100% especializada en Real Estate</p>
         </li>
         <li class="porque__tarjeta porque__tarjeta--experiencia">
           <picture>
             <source type="image/avif" srcset="img/por-experiencia.avif">
-            <img src="img/por-experiencia.jpg" width="820" height="1048" alt="" loading="lazy">
+            <img src="img/por-experiencia.jpg" width="610" height="1050" alt="" loading="lazy">
           </picture>
           <p class="porque__texto">+20 años de experiencia formativa</p>
         </li>
         <li class="porque__tarjeta porque__tarjeta--casos">
           <picture>
             <source type="image/avif" srcset="img/por-casos.avif">
-            <img src="img/por-casos.jpg" width="820" height="1048" alt="" loading="lazy">
+            <img src="img/por-casos.jpg" width="610" height="1050" alt="" loading="lazy">
           </picture>
           <p class="porque__texto">Análisis de casos reales de éxito</p>
         </li>
         <li class="porque__tarjeta porque__tarjeta--profesionales">
           <picture>
             <source type="image/avif" srcset="img/por-profesionales.avif">
-            <img src="img/por-profesionales.jpg" width="820" height="1048" alt="" loading="lazy">
+            <img src="img/por-profesionales.jpg" width="610" height="1050" alt="" loading="lazy">
           </picture>
           <p class="porque__texto">Impartido por prestigiosos profesionales con gran experiencia en el ámbito docente en reconocidas escuelas de negocio y en el máster interno de Savills</p>
         </li>
         <li class="porque__tarjeta porque__tarjeta--suave">
           <picture>
             <source type="image/avif" srcset="img/por-encuentros.avif">
-            <img src="img/por-encuentros.jpg" width="820" height="1048" alt="" loading="lazy">
+            <img src="img/por-encuentros.jpg" width="610" height="1050" alt="" loading="lazy">
           </picture>
-          <p class="porque__texto">Asistencia a encuentros inmobiliarios de vanguardia</p>
+          <p class="porque__texto">Asistencia a encuentros<br>inmobiliarios de vanguardia</p>
         </li>
         <li class="porque__tarjeta porque__tarjeta--suave">
           <picture>
             <source type="image/avif" srcset="img/por-networking.avif">
-            <img src="img/por-networking.jpg" width="820" height="1048" alt="" loading="lazy">
+            <img src="img/por-networking.jpg" width="610" height="1050" alt="" loading="lazy">
           </picture>
-          <p class="porque__texto">Negocio y networking presencial</p>
+          <p class="porque__texto">Negocio y networking<br>presencial</p>
         </li>
       </ul>
       <div class="contenedor">
@@ -122,19 +122,21 @@
       </div>
     </section>
 
-    <!-- ¿A QUIÉN VA DIRIGIDO? -->
+    <!-- ¿A QUIÉN VA DIRIGIDO? Texto a la izquierda y rejilla de 2 × 3 a la derecha -->
     <section class="dirigido" aria-labelledby="dirigido-titulo">
-      <div class="contenedor">
-        <h2 class="titulo" id="dirigido-titulo">¿A quién va dirigido?</h2>
-        <div class="texto dirigido__texto">
-          <p>El Bootcamp de Savills está dirigido a un grupo exclusivo de profesionales que tengan menos de tres años de experiencia laboral y menos de 30 años, que trabajen en los principales players del sector inmobiliario y tengan un alto potencial de crecimiento y desarrollo dentro de la Organización en la que trabajan.</p>
-          <p>Los asistentes se relacionarán con los futuros líderes de otras compañías para crear vínculos a largo plazo entre el talento joven actual del sector.</p>
+      <div class="contenedor dirigido__contenido">
+        <div class="dirigido__intro">
+          <h2 class="titulo" id="dirigido-titulo">¿A quién va dirigido?</h2>
+          <div class="texto dirigido__texto">
+            <p>El Bootcamp de Savills está dirigido a un grupo exclusivo de profesionales que tengan menos de tres años de experiencia laboral y menos de 30 años, que trabajen en los principales players del sector inmobiliario y tengan un alto potencial de crecimiento y desarrollo dentro de la Organización en la que trabajan.</p>
+            <p>Los asistentes se relacionarán con los futuros líderes de otras compañías para crear vínculos a largo plazo entre el talento joven actual del sector.</p>
+          </div>
         </div>
         <ul class="dirigido__rejilla">
           <li class="dirigido__foto">
             <picture>
               <source type="image/avif" srcset="img/dirigido.avif">
-              <img src="img/dirigido.jpg" width="820" height="740" alt="" loading="lazy">
+              <img src="img/dirigido.jpg" width="704" height="402" alt="" loading="lazy">
             </picture>
           </li>
           <li class="dirigido__tarjeta">
@@ -290,18 +292,18 @@
       <div class="barra" data-carrusel-barra="carrusel-programa" aria-hidden="true"><span class="barra__pulgar"></span></div>
     </section>
 
-    <!-- PROFESORADO: 4 columnas; al pasar el ratón sube la capa azul con la
-         cita (Figma 278:1331). PENDIENTE: 9 de las 12 personas repiten las 3
-         que hay en Figma y todas llevan la misma cita, la única del diseño -->
+    <!-- PROFESORADO: 14 personas en 4 columnas (Figma 326:1747); al pasar el
+         ratón sube la capa azul con la cita (Figma 278:1331).
+         PENDIENTE: la cita de cada persona (todas llevan la única del diseño) -->
     <section class="profesorado" aria-labelledby="profesorado-titulo">
       <div class="contenedor">
         <h2 class="titulo" id="profesorado-titulo">Profesorado</h2>
         <p class="texto profesorado__texto">El Bootcamp es impartido por expertos de Savills, con gran experiencia en el ámbito docente en reconocidas escuelas de negocio y en las XXIII ediciones del Máster Interno en Real Estate de Savills, galardonado con el Premio ASPRIMA-SIMA 2021 a la mejor iniciativa empresarial de formación.</p>
         <ul class="profesorado__lista">
-          <li class="profesor" tabindex="0">
+          <li class="profesor profesor--estrecho" tabindex="0">
             <picture>
               <source type="image/avif" srcset="img/prof-pascual-sanchiz.avif">
-              <img src="img/prof-pascual-sanchiz.jpg" width="820" height="1066" alt="" loading="lazy">
+              <img src="img/prof-pascual-sanchiz.jpg" width="618" height="904" alt="" loading="lazy">
             </picture>
             <p class="profesor__datos"><span class="profesor__nombre">Jaime Pascual-Sanchiz</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
             <div class="profesor__capa">
@@ -309,10 +311,10 @@
               <p class="profesor__cita">En 2026 podemos superar la cifra de este año y alcanzar niveles récord de inversión”</p>
             </div>
           </li>
-          <li class="profesor" tabindex="0">
+          <li class="profesor profesor--medio" tabindex="0">
             <picture>
               <source type="image/avif" srcset="img/prof-campoy.avif">
-              <img src="img/prof-campoy.jpg" width="820" height="1066" alt="" loading="lazy">
+              <img src="img/prof-campoy.jpg" width="618" height="904" alt="" loading="lazy">
             </picture>
             <p class="profesor__datos"><span class="profesor__nombre">Alejandro Campoy</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
             <div class="profesor__capa">
@@ -322,10 +324,10 @@
           </li>
           <li class="profesor" tabindex="0">
             <picture>
-              <source type="image/avif" srcset="img/prof-espadas.avif">
-              <img src="img/prof-espadas.jpg" width="820" height="1066" alt="" loading="lazy">
+              <source type="image/avif" srcset="img/prof-andrea-rodriguez.avif">
+              <img src="img/prof-andrea-rodriguez.jpg" width="330" height="482" alt="" loading="lazy">
             </picture>
-            <p class="profesor__datos"><span class="profesor__nombre">Luis Espadas</span> <span class="profesor__cargo">Executive Director. Head of Retail</span></p>
+            <p class="profesor__datos"><span class="profesor__nombre">Andrea Rodríguez</span> <span class="profesor__cargo">Executive Director.<br>Head of People &amp; Culture</span></p>
             <div class="profesor__capa">
               <span class="profesor__comillas" aria-hidden="true">“</span>
               <p class="profesor__cita">En 2026 podemos superar la cifra de este año y alcanzar niveles récord de inversión”</p>
@@ -333,21 +335,10 @@
           </li>
           <li class="profesor" tabindex="0">
             <picture>
-              <source type="image/avif" srcset="img/prof-pascual-sanchiz.avif">
-              <img src="img/prof-pascual-sanchiz.jpg" width="820" height="1066" alt="" loading="lazy">
+              <source type="image/avif" srcset="img/prof-susana-rodriguez.avif">
+              <img src="img/prof-susana-rodriguez.jpg" width="618" height="904" alt="" loading="lazy">
             </picture>
-            <p class="profesor__datos"><span class="profesor__nombre">Jaime Pascual-Sanchiz</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
-            <div class="profesor__capa">
-              <span class="profesor__comillas" aria-hidden="true">“</span>
-              <p class="profesor__cita">En 2026 podemos superar la cifra de este año y alcanzar niveles récord de inversión”</p>
-            </div>
-          </li>
-          <li class="profesor" tabindex="0">
-            <picture>
-              <source type="image/avif" srcset="img/prof-campoy.avif">
-              <img src="img/prof-campoy.jpg" width="820" height="1066" alt="" loading="lazy">
-            </picture>
-            <p class="profesor__datos"><span class="profesor__nombre">Alejandro Campoy</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+            <p class="profesor__datos"><span class="profesor__nombre">Susana Rodríguez</span> <span class="profesor__cargo">Chief Commercial Officer &amp; Executive Director Head of Living</span></p>
             <div class="profesor__capa">
               <span class="profesor__comillas" aria-hidden="true">“</span>
               <p class="profesor__cita">En 2026 podemos superar la cifra de este año y alcanzar niveles récord de inversión”</p>
@@ -356,7 +347,7 @@
           <li class="profesor" tabindex="0">
             <picture>
               <source type="image/avif" srcset="img/prof-espadas.avif">
-              <img src="img/prof-espadas.jpg" width="820" height="1066" alt="" loading="lazy">
+              <img src="img/prof-espadas.jpg" width="618" height="904" alt="" loading="lazy">
             </picture>
             <p class="profesor__datos"><span class="profesor__nombre">Luis Espadas</span> <span class="profesor__cargo">Executive Director. Head of Retail</span></p>
             <div class="profesor__capa">
@@ -364,12 +355,12 @@
               <p class="profesor__cita">En 2026 podemos superar la cifra de este año y alcanzar niveles récord de inversión”</p>
             </div>
           </li>
-          <li class="profesor" tabindex="0">
+          <li class="profesor profesor--medio" tabindex="0">
             <picture>
-              <source type="image/avif" srcset="img/prof-pascual-sanchiz.avif">
-              <img src="img/prof-pascual-sanchiz.jpg" width="820" height="1066" alt="" loading="lazy">
+              <source type="image/avif" srcset="img/prof-garnica.avif">
+              <img src="img/prof-garnica.jpg" width="618" height="904" alt="" loading="lazy">
             </picture>
-            <p class="profesor__datos"><span class="profesor__nombre">Jaime Pascual-Sanchiz</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+            <p class="profesor__datos"><span class="profesor__nombre">Juan Garnica</span> <span class="profesor__cargo">Executive Director. Head of Hotels</span></p>
             <div class="profesor__capa">
               <span class="profesor__comillas" aria-hidden="true">“</span>
               <p class="profesor__cita">En 2026 podemos superar la cifra de este año y alcanzar niveles récord de inversión”</p>
@@ -377,10 +368,10 @@
           </li>
           <li class="profesor" tabindex="0">
             <picture>
-              <source type="image/avif" srcset="img/prof-campoy.avif">
-              <img src="img/prof-campoy.jpg" width="820" height="1066" alt="" loading="lazy">
+              <source type="image/avif" srcset="img/prof-octavio-de-toledo.avif">
+              <img src="img/prof-octavio-de-toledo.jpg" width="552" height="808" alt="" loading="lazy">
             </picture>
-            <p class="profesor__datos"><span class="profesor__nombre">Alejandro Campoy</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+            <p class="profesor__datos"><span class="profesor__nombre">Leyre Octavio de Toledo</span> <span class="profesor__cargo">Executive Director. Head of Architecture and Occupier Solutions</span></p>
             <div class="profesor__capa">
               <span class="profesor__comillas" aria-hidden="true">“</span>
               <p class="profesor__cita">En 2026 podemos superar la cifra de este año y alcanzar niveles récord de inversión”</p>
@@ -388,10 +379,32 @@
           </li>
           <li class="profesor" tabindex="0">
             <picture>
-              <source type="image/avif" srcset="img/prof-espadas.avif">
-              <img src="img/prof-espadas.jpg" width="820" height="1066" alt="" loading="lazy">
+              <source type="image/avif" srcset="img/prof-arroyo.avif">
+              <img src="img/prof-arroyo.jpg" width="618" height="904" alt="" loading="lazy">
             </picture>
-            <p class="profesor__datos"><span class="profesor__nombre">Luis Espadas</span> <span class="profesor__cargo">Executive Director. Head of Retail</span></p>
+            <p class="profesor__datos"><span class="profesor__nombre">Alfonso Arroyo</span> <span class="profesor__cargo">Executive Director. Head of Property Management</span></p>
+            <div class="profesor__capa">
+              <span class="profesor__comillas" aria-hidden="true">“</span>
+              <p class="profesor__cita">En 2026 podemos superar la cifra de este año y alcanzar niveles récord de inversión”</p>
+            </div>
+          </li>
+          <li class="profesor profesor--estrecho" tabindex="0">
+            <picture>
+              <source type="image/avif" srcset="img/prof-sanchez.avif">
+              <img src="img/prof-sanchez.jpg" width="618" height="904" alt="" loading="lazy">
+            </picture>
+            <p class="profesor__datos"><span class="profesor__nombre">Hipólito Sánchez</span> <span class="profesor__cargo">Executive Director. Head of Offices</span></p>
+            <div class="profesor__capa">
+              <span class="profesor__comillas" aria-hidden="true">“</span>
+              <p class="profesor__cita">En 2026 podemos superar la cifra de este año y alcanzar niveles récord de inversión”</p>
+            </div>
+          </li>
+          <li class="profesor profesor--medio" tabindex="0">
+            <picture>
+              <source type="image/avif" srcset="img/prof-ladron-de-guevara.avif">
+              <img src="img/prof-ladron-de-guevara.jpg" width="618" height="904" alt="" loading="lazy">
+            </picture>
+            <p class="profesor__datos"><span class="profesor__nombre">Gonzalo Ladrón de Guevara</span> <span class="profesor__cargo">Executive Director. Head of Capital Markets</span></p>
             <div class="profesor__capa">
               <span class="profesor__comillas" aria-hidden="true">“</span>
               <p class="profesor__cita">En 2026 podemos superar la cifra de este año y alcanzar niveles récord de inversión”</p>
@@ -399,10 +412,10 @@
           </li>
           <li class="profesor" tabindex="0">
             <picture>
-              <source type="image/avif" srcset="img/prof-pascual-sanchiz.avif">
-              <img src="img/prof-pascual-sanchiz.jpg" width="820" height="1066" alt="" loading="lazy">
+              <source type="image/avif" srcset="img/prof-montero.avif">
+              <img src="img/prof-montero.jpg" width="618" height="904" alt="" loading="lazy">
             </picture>
-            <p class="profesor__datos"><span class="profesor__nombre">Jaime Pascual-Sanchiz</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+            <p class="profesor__datos"><span class="profesor__nombre">Antonio Montero</span> <span class="profesor__cargo">Executive Director. Head of Industrial &amp; Logistics</span></p>
             <div class="profesor__capa">
               <span class="profesor__comillas" aria-hidden="true">“</span>
               <p class="profesor__cita">En 2026 podemos superar la cifra de este año y alcanzar niveles récord de inversión”</p>
@@ -410,21 +423,32 @@
           </li>
           <li class="profesor" tabindex="0">
             <picture>
-              <source type="image/avif" srcset="img/prof-campoy.avif">
-              <img src="img/prof-campoy.jpg" width="820" height="1066" alt="" loading="lazy">
+              <source type="image/avif" srcset="img/prof-barragan.avif">
+              <img src="img/prof-barragan.jpg" width="618" height="904" alt="" loading="lazy">
             </picture>
-            <p class="profesor__datos"><span class="profesor__nombre">Alejandro Campoy</span> <span class="profesor__cargo">CEO Savills Iberia</span></p>
+            <p class="profesor__datos"><span class="profesor__nombre">David Barragán</span> <span class="profesor__cargo">Executive Director. Head of Retail High Street</span></p>
             <div class="profesor__capa">
               <span class="profesor__comillas" aria-hidden="true">“</span>
               <p class="profesor__cita">En 2026 podemos superar la cifra de este año y alcanzar niveles récord de inversión”</p>
             </div>
           </li>
-          <li class="profesor" tabindex="0">
+          <li class="profesor profesor--estrecho" tabindex="0">
             <picture>
-              <source type="image/avif" srcset="img/prof-espadas.avif">
-              <img src="img/prof-espadas.jpg" width="820" height="1066" alt="" loading="lazy">
+              <source type="image/avif" srcset="img/prof-pleguezuelo.avif">
+              <img src="img/prof-pleguezuelo.jpg" width="618" height="904" alt="" loading="lazy">
             </picture>
-            <p class="profesor__datos"><span class="profesor__nombre">Luis Espadas</span> <span class="profesor__cargo">Executive Director. Head of Retail</span></p>
+            <p class="profesor__datos"><span class="profesor__nombre">Antonio Pleguezuelo</span> <span class="profesor__cargo">National Director. Town Planning &amp; Development</span></p>
+            <div class="profesor__capa">
+              <span class="profesor__comillas" aria-hidden="true">“</span>
+              <p class="profesor__cita">En 2026 podemos superar la cifra de este año y alcanzar niveles récord de inversión”</p>
+            </div>
+          </li>
+          <li class="profesor profesor--medio" tabindex="0">
+            <picture>
+              <source type="image/avif" srcset="img/prof-ordonez.avif">
+              <img src="img/prof-ordonez.jpg" width="618" height="904" alt="" loading="lazy">
+            </picture>
+            <p class="profesor__datos"><span class="profesor__nombre">Paula Ordóñez</span> <span class="profesor__cargo">ESG Solutions &amp; Corporate. Sustainability Director</span></p>
             <div class="profesor__capa">
               <span class="profesor__comillas" aria-hidden="true">“</span>
               <p class="profesor__cita">En 2026 podemos superar la cifra de este año y alcanzar niveles récord de inversión”</p>
@@ -486,6 +510,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
   <script src="scroll-kit/js/scroll-kit.js"></script>
-  <script src="js/main.js?v=202612101200"></script>
+  <script src="js/main.js?v=202612101730"></script>
 </body>
 </html>

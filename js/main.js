@@ -4,7 +4,7 @@
 
   /* ---------- E19: recorte inicial del vídeo según la pantalla ----------
      Se calcula antes de que arranque ScrollKit para que el marco empiece con
-     el tamaño del diseño (ancho de contenido y proporción 1270 × 695,67). */
+     el tamaño del diseño (ancho de contenido y proporción 1272,01 × 715,51). */
   var marco = document.querySelector('.video-sec__marco');
   if (marco && window.innerWidth >= 768) {
     var ancho = marco.parentNode.clientWidth;
@@ -12,7 +12,7 @@
     var cont = document.querySelector('.intro .contenedor');
     var pad = parseFloat(getComputedStyle(cont).paddingLeft) || 0;
     var anchoVideo = cont.getBoundingClientRect().width - 2 * pad;
-    var altoVideo = anchoVideo * 695.666 / 1270;
+    var altoVideo = anchoVideo * 715.51 / 1272.01;
     var arriba = Math.max(0, (alto - altoVideo) / 2) / alto * 100;
     var lados = Math.max(0, (ancho - anchoVideo) / 2) / ancho * 100;
     // Sin ceros finales ("16.9%", no "16.90%"): GSAP interpola mal esos valores

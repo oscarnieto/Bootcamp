@@ -1,6 +1,6 @@
 /* =========================================================
    Bootcamp Real Estate · estilos del proyecto
-   Diseño de referencia: Figma a 1440 px de ancho (nodo 278:1121).
+   Diseño de referencia: Figma a 1440 px de ancho (nodo 326:1713).
    Móvil primero; a partir de 1024 px se aplica el diseño de
    escritorio, escalado con --s (1 = 1 px del diseño de 1440 px).
    No hay diseño móvil en Figma: lo de menos de 1024 px es una
@@ -10,7 +10,7 @@
 :root {
   --navy: #161d35;
   --amarillo: #ffde00;
-  --gris-tarjeta: #555d71;
+  --gris-tarjeta: #394056;
   --azul-claro: #c1c9d6;
   --hueco: #d9d9d9;
 
@@ -19,9 +19,9 @@
 
   --pad: 20px;
   --s: 0.7px;
-  /* Todos los textos al 95 % del tamaño de Figma (pedido expresamente).
-     Cada font-size se multiplica por --t */
-  --t: 0.95;
+  /* Textos al tamaño exacto de Figma (326:1713). Cada font-size se
+     multiplica por --t para poder escalarlos todos a la vez si se pide */
+  --t: 1;
 }
 
 /* ---------- Base ---------- */
@@ -83,17 +83,17 @@ strong.sb { font-weight: 600; }
 
 /* ---------- Tipografía común ---------- */
 .titulo {
-  font-size: calc(30px * var(--t));
+  font-size: calc(26px * var(--t));
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.22;
 }
 .texto {
-  font-size: calc(16px * var(--t));
+  font-size: calc(14px * var(--t));
   font-weight: 400;
-  line-height: 1.04;
+  line-height: 1.4;
 }
 /* Párrafos separados por una línea en blanco, como en Figma */
-.texto p + p { margin-top: 1.04em; }
+.texto p + p { margin-top: 1.4em; }
 
 /* ---------- Cabecera ---------- */
 .cabecera {
@@ -146,10 +146,10 @@ strong.sb { font-weight: 600; }
 }
 .hero__titulo .punto { color: var(--amarillo); }
 .hero__texto {
-  margin-top: 16px;
+  margin-top: 12px;
   font-size: calc(16px * var(--t));
   font-weight: 500;
-  line-height: 1.08;
+  line-height: 1.21;
 }
 .boton {
   display: inline-block;
@@ -173,7 +173,7 @@ strong.sb { font-weight: 600; }
    la sección ocupa la pantalla y el marco se recorta (js/main.js) hasta el
    tamaño del diseño; al hacer scroll se abre a pantalla completa. */
 .video-sec { padding: 48px var(--pad) 0; }
-.video-sec__marco { aspect-ratio: 1270 / 695.666; }
+.video-sec__marco { aspect-ratio: 1272.01 / 715.51; }
 
 /* ---------- Carruseles con arrastre (js/main.js) ---------- */
 .carrusel {
@@ -201,7 +201,7 @@ strong.sb { font-weight: 600; }
 .porque__lista > li { flex-basis: 68%; }
 .porque__tarjeta {
   position: relative;
-  aspect-ratio: 340 / 524.733;
+  aspect-ratio: 304.98 / 524.733;
   border-radius: 17px;
   overflow: hidden;
   color: #fff;
@@ -223,12 +223,12 @@ strong.sb { font-weight: 600; }
 .porque__texto {
   position: absolute;
   z-index: 1;
-  left: 7%;
-  right: 7%;
+  left: 6%;
+  right: 6%;
   bottom: 5%;
-  font-size: calc(15px * var(--t));
-  font-weight: 500;
-  line-height: 1.04;
+  font-size: calc(14px * var(--t));
+  font-weight: 400;
+  line-height: 1.4;
 }
 .porque__pie { margin-top: 32px; }
 
@@ -238,7 +238,7 @@ strong.sb { font-weight: 600; }
   background: var(--navy);
   color: #fff;
 }
-.dirigido__texto { margin-top: 24px; }
+.dirigido__texto { margin-top: 20px; }
 .dirigido__rejilla {
   display: grid;
   grid-template-columns: 1fr;
@@ -248,28 +248,30 @@ strong.sb { font-weight: 600; }
 .dirigido__foto,
 .dirigido__tarjeta {
   position: relative;
-  aspect-ratio: 410 / 370.712;
-  border-radius: 8px;
+  aspect-ratio: 352.04 / 201.68;
+  border-radius: 5px;
   overflow: hidden;
 }
 .dirigido__foto img { width: 100%; height: 100%; object-fit: cover; }
 .dirigido__tarjeta {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: space-between;
-  padding: 16px;
+  padding: 13px 14px;
   background: var(--gris-tarjeta);
 }
 .dirigido__icono {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  width: 45.5px;
-  height: 45.5px;
+  width: 30.81px;
+  height: 30.81px;
   border-radius: 3px;
   background: var(--amarillo);
 }
-/* Cada icono con su ancho de Figma respecto al cuadro amarillo de 45,5 px */
+/* Cada icono con su ancho de Figma respecto al cuadro amarillo de 30,81 px */
 .dirigido__icono img { height: auto; }
 .icono-talento { width: 62.27%; }
 .icono-profesionales { width: 52.3%; }
@@ -277,9 +279,9 @@ strong.sb { font-weight: 600; }
 .icono-jovenes { width: 54.33%; }
 .icono-vision-global { width: 60.8%; }
 .dirigido__tarjeta p {
-  font-size: calc(15px * var(--t));
-  font-weight: 500;
-  line-height: 1.04;
+  font-size: calc(14px * var(--t));
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 /* ---------- Duración y horarios ----------
@@ -347,9 +349,9 @@ strong.sb { font-weight: 600; }
   flex-direction: column;
   justify-content: space-between;
   aspect-ratio: 410 / 370.712;
-  padding: 3px 18px 22.6px 22.87px;
+  padding: 3px 17.63px 22.62px 22.87px;
   border-radius: 8px;
-  background: var(--azul-claro);
+  background: rgba(193, 201, 214, 0.36);
 }
 .modulo__fecha {
   display: flex;
@@ -363,21 +365,22 @@ strong.sb { font-weight: 600; }
 .modulo__dia--junto { letter-spacing: -0.02em; }
 .modulo__mes { margin-top: -0.25em; font-size: calc(30px * var(--t)); font-weight: 500; }
 .modulo__sesiones {
-  font-size: calc(14px * var(--t));
+  font-size: calc(13px * var(--t));
   line-height: 1.04;
 }
-.modulo__sesiones li { padding-bottom: 9.5px; }
+.modulo__sesiones li { padding-bottom: 11.4px; }
 .modulo__sesiones li + li {
-  padding-top: 8.5px;
+  padding-top: 9.4px;
   border-top: 0.5px solid rgba(22, 29, 53, 0.45);
 }
 .modulo__sesiones li:last-child { padding-bottom: 0; }
 
 /* Barra de desplazamiento del carrusel: línea fina hasta el borde derecho y
-   un tramo grueso que se mueve con el scroll (js/main.js). Arrastrable. */
+   un tramo grueso que se mueve con el scroll (js/main.js). Arrastrable.
+   Como en Figma, el tramo grueso queda 0,82 px por debajo de la línea fina */
 .barra {
   position: relative;
-  height: 6px;
+  height: 3.82px;
   margin: 40px 0 0 var(--pad);
   cursor: grab;
   touch-action: none;
@@ -391,27 +394,26 @@ strong.sb { font-weight: 600; }
   position: absolute;
   left: 0;
   right: 0;
-  top: 1.5px;
-  height: 3px;
+  top: 0;
+  height: 1.5px;
   background: var(--azul-claro);
 }
 .barra__pulgar {
   position: absolute;
   left: 0;
-  top: 0;
+  top: 0.82px;
   width: 96px;
-  height: 6px;
+  height: 3px;
   background: var(--navy);
   will-change: transform;
 }
 
 /* ---------- Profesorado ----------
-   4 columnas en escritorio, tarjetas de 309,27 × 427,76: 105 px más bajas que
-   en Figma (278:1331), pedido expresamente.
+   4 columnas en escritorio, tarjetas de 309,27 × 452,53 (Figma 326:1747).
    Al pasar el ratón (o al enfocar la tarjeta con teclado o con el dedo)
    sube desde abajo la capa azul con la cita (animación pedida expresamente). */
 .profesorado { padding-top: 80px; padding-bottom: 80px; }
-.profesorado__texto { margin-top: 24px; line-height: 1.1; }
+.profesorado__texto { margin-top: 16px; }
 .profesorado__lista {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -420,7 +422,7 @@ strong.sb { font-weight: 600; }
 }
 .profesor {
   position: relative;
-  aspect-ratio: 309.267 / 427.764;
+  aspect-ratio: 309.27 / 452.53;
   border-radius: 8px;
   overflow: hidden;
   color: #fff;
@@ -433,20 +435,22 @@ strong.sb { font-weight: 600; }
   inset: 0;
   background: linear-gradient(to top, rgba(22, 29, 53, 0.7) 9.501%, rgba(22, 29, 53, 0) 38.345%);
 }
+/* Como en Figma, el salto entre nombre y cargo es un carácter de 20 px: la
+   primera línea mide 20 × 1,33 y el nombre se apoya en su línea base. Aquí
+   lo hace el tamaño del párrafo (1,25 veces el del nombre) */
 .profesor__datos {
   position: absolute;
   z-index: 1;
-  left: 8%;
-  right: 8%;
-  bottom: 4%;
+  left: 6.4%;
+  right: 6%;
+  bottom: 3.2%;
+  font-size: calc(17.5px * var(--t));
   line-height: 1.33;
-  letter-spacing: -0.6px;
-  /* Nombre y cargo dos veces un 5 % más pequeños que el resto de textos
-     (pedido expresamente): 0,95 × 0,95 × 0,95 del tamaño de Figma */
-  --t: 0.857375;
 }
-.profesor__nombre { display: block; font-size: calc(14px * var(--t)); font-weight: 600; }
-.profesor__cargo { display: block; font-size: calc(11px * var(--t)); font-weight: 400; }
+.profesor__nombre,
+.profesor__cargo { letter-spacing: -0.03em; }
+.profesor__nombre { font-size: calc(14px * var(--t)); font-weight: 600; }
+.profesor__cargo { display: block; font-size: calc(12px * var(--t)); font-weight: 400; }
 .profesor__capa {
   position: absolute;
   inset: 0;
@@ -486,7 +490,7 @@ strong.sb { font-weight: 600; }
 }
 .donde__mapa {
   position: relative;
-  aspect-ratio: 1270 / 695.666;
+  aspect-ratio: 1270 / 714.38;
   margin-top: 32px;
   overflow: hidden;
   background: #eceff3;
@@ -653,7 +657,7 @@ strong.sb { font-weight: 600; }
   position: absolute;
   z-index: 2;
   left: 50%;
-  bottom: -3.4vw;
+  bottom: -3.14vw;
   width: 101.4%;
   height: auto;
   overflow: visible;
@@ -680,14 +684,15 @@ strong.sb { font-weight: 600; }
    ========================================================= */
 @media (min-width: 768px) {
   :root { --pad: 40px; }
-  .titulo { font-size: calc(38px * var(--t)); }
+  .titulo { font-size: calc(30px * var(--t)); }
   .hero__titulo { font-size: calc(56px * var(--t)); }
   .hero__texto { max-width: 680px; font-size: calc(18px * var(--t)); }
   .carrusel > li { flex-basis: 44%; }
   .porque__lista > li { flex-basis: 36%; }
   .dirigido__rejilla { grid-template-columns: 1fr 1fr; }
   .profesorado__lista { grid-template-columns: repeat(3, 1fr); }
-  .profesor__nombre { font-size: calc(16px * var(--t)); }
+  .profesor__datos { font-size: calc(18.75px * var(--t)); }
+  .profesor__nombre { font-size: calc(15px * var(--t)); }
   .profesor__cargo { font-size: calc(13px * var(--t)); }
   .profesor__capa { padding: 12px 14px 20px 16px; }
   .profesor__comillas { font-size: calc(52px * var(--t)); }
@@ -697,7 +702,7 @@ strong.sb { font-weight: 600; }
   /* E19: sección a pantalla completa. Sube lo que sobra por arriba para que,
      al empezar, el hueco hasta el texto sea el del diseño */
   .video-sec {
-    --vid-h: calc((100% - 2 * var(--pad)) * 695.666 / 1270);
+    --vid-h: calc((100% - 2 * var(--pad)) * 715.51 / 1272.01);
     --vid-recorte: max(0px, (100vh - var(--vid-h)) / 2);
     position: relative;
     height: 100vh;
@@ -723,16 +728,16 @@ strong.sb { font-weight: 600; }
   }
   .contenedor { max-width: calc(1440 * var(--s)); }
 
-  .titulo { font-size: calc(47 * var(--t) * var(--s)); }
-  .texto { font-size: calc(17 * var(--t) * var(--s)); }
+  .titulo { font-size: calc(35 * var(--t) * var(--s)); }
+  .texto { font-size: calc(14 * var(--t) * var(--s)); }
 
   /* Cabecera: logotipo a 20,86 px; sedes a 32,66 px, alineadas a 1355 px */
   .cabecera { padding: calc(20.86 * var(--s)) var(--pad) 0; }
   .cabecera__logo { width: calc(195 * var(--s)); }
   .cabecera__sedes {
-    gap: calc(29.45 * var(--s));
+    gap: calc(22.66 * var(--s));
     padding-top: calc(11.8 * var(--s));
-    font-size: calc(17 * var(--t) * var(--s));
+    font-size: calc(16 * var(--t) * var(--s));
   }
 
   /* Portada: 1440 × 1080 en Figma; ocupa la pantalla y el bloque de texto
@@ -745,58 +750,71 @@ strong.sb { font-weight: 600; }
   }
   .hero__texto {
     max-width: calc(952.15 * var(--s));
-    margin-top: calc(16.62 * var(--s));
+    margin-top: calc(8.68 * var(--s));
     font-size: calc(20 * var(--t) * var(--s));
   }
   .boton {
-    margin-top: calc(29.04 * var(--s));
+    margin-top: calc(29.19 * var(--s));
     height: calc(29.05 * var(--s));
     padding: calc(5.3 * var(--s)) calc(12.81 * var(--s)) 0;
     font-size: calc(16 * var(--t) * var(--s));
   }
 
   /* Introducción */
-  .intro { padding-top: calc(142.97 * var(--s)); }
+  .intro { padding-top: calc(95.9 * var(--s)); }
   .intro__titulo { max-width: calc(1264.16 * var(--s)); }
-  .intro__texto { margin-top: calc(31.86 * var(--s)); }
-  .video-sec { --gap-arriba: calc(115.67 * var(--s)); }
+  .intro__texto { margin-top: calc(29.09 * var(--s)); }
+  .video-sec { --gap-arriba: calc(62.86 * var(--s)); }
 
   /* Carruseles: tarjetas que se salen por la derecha */
   .carrusel { padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
 
-  /* ¿Por qué hay que estar? Tarjetas más estrechas que en Figma (340 px en
-     lugar de 410) y texto menor (16 px en lugar de 22), pedido expresamente */
-  .porque { padding-top: calc(142.96 * var(--s)); padding-bottom: calc(137.94 * var(--s)); }
-  .porque__lista { gap: calc(22.14 * var(--s)); margin-top: calc(69.83 * var(--s)); }
-  .porque__lista > li { flex: 0 0 calc(340 * var(--s)); }
+  /* ¿Por qué hay que estar? Tarjetas de 304,98 × 524,73. El título y el
+     párrafo empiezan en 82,86 px, como en Figma */
+  .porque { padding-top: calc(86.99 * var(--s)); padding-bottom: calc(114.42 * var(--s)); }
+  .porque .titulo { margin-left: calc(-2.14 * var(--s)); }
+  .porque__lista { gap: calc(16.47 * var(--s)); margin-top: calc(51.8 * var(--s)); }
+  .porque__lista > li { flex: 0 0 calc(304.98 * var(--s)); }
   .porque__texto {
-    left: calc(24.75 * var(--s));
-    right: calc(24.75 * var(--s));
+    left: calc(18.41 * var(--s));
+    right: auto;
     bottom: calc(26.09 * var(--s));
-    font-size: calc(16 * var(--t) * var(--s));
+    width: calc(248.41 * var(--s));
+    font-size: calc(14 * var(--t) * var(--s));
   }
-  .porque__pie { max-width: calc(844.28 * var(--s)); margin-top: calc(61.71 * var(--s)); }
+  .porque__tarjeta--experiencia .porque__texto { width: calc(271.74 * var(--s)); }
+  .porque__tarjeta--casos .porque__texto { width: calc(277.29 * var(--s)); }
+  .porque__pie { margin-top: calc(61.71 * var(--s)); margin-left: calc(-2.14 * var(--s)); }
 
-  /* ¿A quién va dirigido? Texto de las tarjetas a 16 px (en Figma, 22) */
-  .dirigido { padding-top: calc(103.37 * var(--s)); padding-bottom: calc(151.39 * var(--s)); }
-  .dirigido__texto { max-width: calc(842.14 * var(--s)); margin-top: calc(30.76 * var(--s)); }
-  .dirigido__rejilla {
-    grid-template-columns: repeat(3, 1fr);
-    gap: calc(22.64 * var(--s)) calc(20 * var(--s));
-    margin-top: calc(71.33 * var(--s));
+  /* ¿A quién va dirigido? Título y texto a la izquierda (desde 82,86 px) y
+     rejilla de 2 × 3 tarjetas de 352,04 × 201,68 desde 623,19 px */
+  .dirigido { padding-top: calc(110.74 * var(--s)); padding-bottom: calc(115.2 * var(--s)); }
+  .dirigido__contenido {
+    display: grid;
+    grid-template-columns: calc(538.19 * var(--s)) calc(723.61 * var(--s));
+    align-items: start;
   }
-  .dirigido__tarjeta { padding: calc(21.77 * var(--s)) calc(21 * var(--s)) calc(21.74 * var(--s)) calc(21.09 * var(--s)); }
+  .dirigido__intro { margin-left: calc(-2.14 * var(--s)); }
+  .dirigido__texto { max-width: calc(412.14 * var(--s)); margin-top: calc(21.9 * var(--s)); }
+  .dirigido__rejilla {
+    grid-template-columns: repeat(2, calc(352.04 * var(--s)));
+    gap: calc(19.89 * var(--s)) calc(19.53 * var(--s));
+    margin-top: calc(4 * var(--s));
+  }
+  .dirigido__foto,
+  .dirigido__tarjeta { border-radius: calc(5 * var(--s)); }
+  .dirigido__tarjeta { padding: calc(13.21 * var(--s)) calc(13.89 * var(--s)) calc(13.08 * var(--s)); }
   .dirigido__icono {
-    width: calc(45.5 * var(--s));
-    height: calc(45.5 * var(--s));
-    margin-left: calc(1.7 * var(--s));
+    width: calc(30.81 * var(--s));
+    height: calc(30.81 * var(--s));
     border-radius: calc(3 * var(--s));
   }
-  .dirigido__tarjeta p { max-width: calc(367.82 * var(--s)); font-size: calc(16 * var(--t) * var(--s)); }
+  .dirigido__tarjeta p { max-width: calc(324.26 * var(--s)); font-size: calc(14 * var(--t) * var(--s)); }
 
   /* Duración y horarios: a pantalla completa (pedido expresamente) */
   .duracion__contenido { padding-top: calc(99.84 * var(--s)); padding-bottom: calc(55.11 * var(--s)); }
-  .duracion__sub { margin-top: calc(26.12 * var(--s)); font-size: calc(22 * var(--t) * var(--s)); }
+  .duracion__titulo { margin-left: calc(-3.16 * var(--s)); }
+  .duracion__sub { margin-top: calc(14.3 * var(--s)); font-size: calc(22 * var(--t) * var(--s)); }
   /* Cinco datos repartidos de 87 a 1355 px con 106 px entre ellos y una
      línea blanca en medio de cada hueco */
   .duracion__datos {
@@ -822,34 +840,49 @@ strong.sb { font-weight: 600; }
   .duracion__dato dd { margin-top: calc(11.12 * var(--s)); font-size: calc(18 * var(--t) * var(--s)); white-space: nowrap; }
 
   /* Programa formativo */
-  .programa { padding-top: calc(120.69 * var(--s)); }
-  .programa__texto { margin-top: calc(27.82 * var(--s)); }
-  .programa__lista { gap: calc(20 * var(--s)); margin-top: calc(75.06 * var(--s)); }
+  .programa { padding-top: calc(80.48 * var(--s)); }
+  .programa__texto { margin-top: calc(14.3 * var(--s)); }
+  .programa__lista { gap: calc(20.01 * var(--s)); margin-top: calc(54.32 * var(--s)); }
   .programa__lista > li { flex: 0 0 calc(410 * var(--s)); }
-  .modulo { padding: calc(3 * var(--s)) calc(18 * var(--s)) calc(22.6 * var(--s)) calc(22.87 * var(--s)); }
+  .modulo {
+    padding: calc(3 * var(--s)) calc(17.63 * var(--s)) calc(22.62 * var(--s)) calc(22.87 * var(--s));
+    border-radius: calc(8 * var(--s));
+  }
   .modulo__dia { font-size: calc(100 * var(--t) * var(--s)); }
   .modulo__dia--junto { letter-spacing: calc(-2 * var(--s)); }
-  .modulo__mes { margin-top: calc(-10.25 * var(--s)); font-size: calc(41 * var(--t) * var(--s)); }
-  .modulo__sesiones { width: calc(363 * var(--s)); font-size: calc(16 * var(--t) * var(--s)); }
-  .modulo__sesiones li { padding-bottom: calc(9.5 * var(--s)); }
-  .modulo__sesiones li + li { padding-top: calc(8.5 * var(--s)); }
-  .barra { height: calc(6 * var(--s)); margin-top: calc(56.81 * var(--s)); }
-  .barra::before { top: calc(1.5 * var(--s)); height: calc(3 * var(--s)); }
-  .barra__pulgar { width: calc(195 * var(--s)); height: calc(6 * var(--s)); }
+  .modulo__mes { margin-top: calc(-10.36 * var(--s)); font-size: calc(41 * var(--t) * var(--s)); }
+  .modulo__sesiones { width: calc(363 * var(--s)); font-size: calc(14 * var(--t) * var(--s)); }
+  .modulo__sesiones li { padding-bottom: calc(11.4 * var(--s)); }
+  .modulo__sesiones li + li { padding-top: calc(9.4 * var(--s)); }
+  .barra { height: calc(3.82 * var(--s)); margin-top: calc(38.4 * var(--s)); }
+  .barra::before { height: calc(1.5 * var(--s)); }
+  .barra__pulgar { top: calc(0.82 * var(--s)); width: calc(195 * var(--s)); height: calc(3 * var(--s)); }
 
-  /* Profesorado: 4 tarjetas de 309,27 px en los 1270 px de contenido
-     (10,98 px entre ellas) */
-  .profesorado { padding-top: calc(152.8 * var(--s)); padding-bottom: 0; }
-  .profesorado__texto { margin-top: calc(27.82 * var(--s)); }
+  /* Profesorado: 4 tarjetas de 309,27 × 452,53 en los 1270 px de contenido.
+     Los títulos de esta sección y de «¿Dónde estaremos?» van a 104 % */
+  .profesorado { padding-top: calc(78.98 * var(--s)); padding-bottom: 0; }
+  .profesorado .titulo,
+  .donde .titulo { line-height: 1.04; }
+  .profesorado__texto { margin-top: calc(20.6 * var(--s)); }
   .profesorado__lista {
     grid-template-columns: repeat(4, 1fr);
-    gap: calc(10.98 * var(--s));
-    margin-top: calc(71.76 * var(--s));
+    gap: calc(13.03 * var(--s)) calc(10.98 * var(--s));
+    margin-top: calc(52.55 * var(--s));
   }
-  /* 10 px más abajo que en Figma (31,44), pedido expresamente */
-  .profesor__datos { left: calc(26.24 * var(--s)); right: calc(20 * var(--s)); bottom: calc(21.44 * var(--s)); }
-  .profesor__nombre { font-size: calc(20 * var(--t) * var(--s)); }
-  .profesor__cargo { font-size: calc(16 * var(--t) * var(--s)); }
+  .profesor { border-radius: calc(8 * var(--s)); }
+  /* Nombre y cargo a 19,79 px del borde izquierdo. En Figma cada caja tiene su
+     ancho (y con él, sus saltos de línea) y su distancia al borde inferior */
+  .profesor__datos {
+    left: calc(19.79 * var(--s));
+    right: auto;
+    bottom: calc(16.93 * var(--s));
+    width: calc(274.6 * var(--s));
+    font-size: calc(20 * var(--t) * var(--s));
+  }
+  .profesor--medio .profesor__datos { width: calc(263.56 * var(--s)); bottom: calc(14.43 * var(--s)); }
+  .profesor--estrecho .profesor__datos { width: calc(229.84 * var(--s)); bottom: calc(14.43 * var(--s)); }
+  .profesor__nombre { font-size: calc(16 * var(--t) * var(--s)); }
+  .profesor__cargo { font-size: calc(14 * var(--t) * var(--s)); }
   /* Capa: comillas a 15,69 px del borde superior y la cita a 26,84 px del
      inferior, ambas a 22,43 px del borde izquierdo */
   .profesor__capa { padding: calc(15.69 * var(--s)) calc(18.25 * var(--s)) calc(26.84 * var(--s)) calc(22.43 * var(--s)); }
@@ -857,10 +890,10 @@ strong.sb { font-weight: 600; }
   .profesor__cita { max-width: calc(268.59 * var(--s)); font-size: calc(31 * var(--t) * var(--s)); }
 
   /* ¿Dónde estaremos? */
-  .donde { padding-top: calc(152.8 * var(--s)); padding-bottom: calc(122.62 * var(--s)); }
-  .donde__mapa { margin-top: calc(44.33 * var(--s)); }
+  .donde { padding-top: calc(88.57 * var(--s)); padding-bottom: calc(88.56 * var(--s)); }
+  .donde__mapa { margin-top: calc(31.88 * var(--s)); }
 
-  /* Pie: pantalla completa (pedido expresamente; en Figma, 849,72 px) */
+  /* Pie: pantalla completa (pedido expresamente; en Figma, 853,83 px) */
   .pie { padding-top: calc(44.49 * var(--s)); }
   .pie__marco { top: calc(41.11 * var(--s)); }
   .pie::before { height: calc(558.32 * var(--s)); }
@@ -882,9 +915,9 @@ strong.sb { font-weight: 600; }
     padding-top: calc(12.82 * var(--s));
     font-size: max(calc(10px * var(--t)), calc(10 * var(--t) * var(--s)));
   }
-  /* La palabra asoma por abajo como en Figma: se corta 49,36 px */
+  /* La palabra asoma por abajo como en Figma: se corta 45,26 px */
   .pie__marca {
-    bottom: calc(-49.36 * var(--s));
+    bottom: calc(-45.26 * var(--s));
     width: calc(1460.27 * var(--s));
   }
 }

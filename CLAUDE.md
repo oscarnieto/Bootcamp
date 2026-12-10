@@ -14,13 +14,14 @@
 - Web estática sin compilación: páginas `.html` en la raíz, estilos en `css/estilos.css`, código en `js/main.js`, imágenes en `img/`.
 - `.nojekyll` en la raíz para que GitHub Pages sirva los archivos tal cual. No borrarlo.
 - Cabecera, menú y pie se repiten en cada página HTML: al cambiarlos, actualizar todas las páginas.
-- Todos los textos van al 95 % del tamaño de Figma (pedido expresamente): cada `font-size` se multiplica por `--t` (0.95, en `:root`). Los textos nuevos también deben usar `var(--t)`.
+- Los textos van al tamaño exacto de Figma (nodo 326:1713; antes se pidió reducirlos un 5 % y el diseño nuevo ya trae los tamaños buenos). Cada `font-size` se multiplica por `--t` (1, en `:root`) para poder escalarlos todos a la vez si se pide. Los textos nuevos también deben usar `var(--t)`.
 
 ## Maquetación desde Figma
 
 - Programar el diseño de Figma tal cual: medidas, tipografías, colores, espaciados y textos exactos. No inventar ni "mejorar" el diseño.
 - Imágenes: usar siempre las de Figma. Exportarlas a 2x del tamaño en que se muestran y optimizarlas en peso con buena resolución: AVIF (calidad ~60) con JPEG de respaldo (calidad ~78), o PNG si necesitan transparencia, con `<picture>`. Convertir con `sips` y **siempre con ancho y alto pares** (con medidas impares `sips` genera AVIF que se ven en blanco); si hace falta, recortar 1 px con `sips -c`. Guardarlas en `img/`, con `width`/`height` y `loading="lazy"` salvo en la primera pantalla.
 - Si falta algo (textos, imágenes, iconos, versión móvil, enlaces…), avisar en el momento y dejar un hueco visible marcado como `PENDIENTE`; nunca inventarlo.
+- El archivo de Figma está en un equipo de pago donde la cuenta tiene asiento de solo lectura: el conector de Figma se queda sin consultas enseguida. Alternativa que funciona: abrir el enlace en el navegador integrado con la sesión del usuario (en Dev Mode) y usar desde la consola la API de plugins de solo lectura (`figma.getNodeById`, `getStyledTextSegments`, `figma.getImageByHash(h).getBytesAsync()` para las imágenes originales y `exportAsync` para renders). Los datos se pasan con `fetch` a un receptor local en `127.0.0.1`. Las imágenes `CROP` se recortan con su `imageTransform` (`[[sx,0,tx],[0,sy,ty]]`: zona visible de `tx` a `tx+sx` del ancho y de `ty` a `ty+sy` del alto); las `FILL` se cubren centradas.
 
 ## Animaciones y efectos de scroll
 
